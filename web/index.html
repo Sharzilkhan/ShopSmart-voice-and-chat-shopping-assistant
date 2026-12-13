@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopSmart</title>
+<style>
+  :root {
+    --pine: #0e3b36; --pine-2: #17524b; --pine-3: #236a61; --mint: #c9f0e3; --mint-2: #8fd9c3;
+    --leaf: #0f9d78; --leaf-d: #0b7d5f; --leaf-soft: #e1f5ee;
+    --ink: #11201e; --ink-2: #455653; --mute: #6c7d79;
+    --bg: #f5f8f7; --paper: #ffffff; --line: #dce5e2;
+    --sun: #f4b43c; --sun-ink: #3a2a00; --red: #cf4430;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --r: 14px; --lift: 0 12px 28px -14px rgba(14,59,54,.35);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e8f2ef; --ink-2: #aebfbb; --mute: #7f918d;
+      --bg: #0b1211; --paper: #121c1a; --line: #223330;
+      --leaf: #2cc29b; --leaf-d: #52d6b2; --leaf-soft: #143229;
+      --red: #ff8a76; --lift: 0 12px 28px -14px rgba(0,0,0,.7);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+  .spacer { flex: 1; }
+
+  .shell { height: 100vh; height: 100dvh; display: grid; grid-template-columns: 272px 1fr; }
+
+  /* ---------- sidebar ---------- */
+  .side { background: var(--pine); color: var(--mint); display: flex; flex-direction: column; padding: 22px 16px 16px; gap: 6px; min-height: 0; }
+  .brand { display: flex; align-items: center; gap: 11px; padding: 0 8px 14px; }
+  .mark { width: 36px; height: 36px; border-radius: 11px; background: var(--leaf); display: grid; place-items: center; flex: none; }
+  .mark svg { width: 22px; height: 22px; }
+  .brand b { font: 700 24px/1 var(--serif); letter-spacing: -.02em; color: #fff; }
+  .newbtn { display: flex; align-items: center; gap: 10px; width: 100%; border: 1.5px solid var(--pine-3); background: transparent; color: #fff; border-radius: 12px; padding: 10px 14px; font-weight: 600; transition: background .15s, border-color .15s; }
+  .newbtn:hover { background: var(--pine-2); border-color: var(--mint-2); }
+  .newbtn svg { width: 18px; height: 18px; }
+  .side h4 { margin: 18px 10px 6px; font-size: 13px; font-weight: 600; color: var(--mint-2); }
+  .navlist { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; min-height: 0; scrollbar-width: thin; }
+  .nav { display: flex; align-items: center; gap: 11px; border: 0; background: transparent; color: var(--mint); text-align: left; border-radius: 10px; padding: 8px 10px; font-size: 15px; transition: background .12s; }
+  .nav:hover { background: var(--pine-2); color: #fff; }
+  .nav:disabled { opacity: .45; cursor: not-allowed; }
+  .nav .e { width: 28px; height: 28px; border-radius: 8px; background: var(--pine-2); display: grid; place-items: center; font-size: 15px; flex: none; }
+  .vrow { display: flex; align-items: center; gap: 11px; width: 100%; border: 0; background: transparent; color: var(--mint); border-radius: 10px; padding: 9px 10px; font-size: 15px; text-align: left; }
+  .vrow:hover { background: var(--pine-2); }
+  .vrow svg { width: 20px; height: 20px; flex: none; }
+  .switch { margin-left: auto; width: 36px; height: 20px; border-radius: 999px; background: var(--pine-3); position: relative; flex: none; transition: background .15s; }
+  .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .vrow[aria-pressed="true"] .switch { background: var(--leaf); }
+  .vrow[aria-pressed="true"] .switch::after { transform: translateX(16px); }
+  .cartcard { width: 100%; border: 0; text-align: left; background: var(--mint); color: var(--pine); border-radius: 16px; padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; transition: transform .15s, box-shadow .15s; margin-top: 4px; }
+  .cartcard:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(0,0,0,.6); }
+  .cartcard small { font-size: 13px; font-weight: 600; color: var(--pine-3); }
+  .cartcard b { font: 700 24px/1.1 var(--serif); letter-spacing: -.01em; }
+  .cartcard .go { grid-row: 1 / 3; grid-column: 2; width: 38px; height: 38px; border-radius: 50%; background: var(--pine); color: #fff; display: grid; place-items: center; }
+  .cartcard .go svg { width: 20px; height: 20px; }
+
+  /* ---------- top bar (phones) ---------- */
+  .top { display: none; align-items: center; gap: 8px; padding: 10px 14px; background: var(--pine); color: #fff; }
+  .top .brand { padding: 0; } .top .brand b { font-size: 21px; }
+  .rbtn { position: relative; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--pine-3); background: transparent; color: var(--mint); display: grid; place-items: center; padding: 0; }
+  .rbtn svg { width: 21px; height: 21px; }
+  .rbtn[aria-pressed="false"] { color: #ffb4a6; }
+  .rbtn.solid { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+  .rbtn .count { position: absolute; top: -6px; right: -6px; }
+  .count { background: var(--sun); color: var(--sun-ink); border-radius: 999px; min-width: 21px; height: 21px; padding: 0 5px; font-size: 12px; font-weight: 800; display: inline-grid; place-items: center; border: 2px solid var(--pine); }
+  .bump { animation: bump .45s; }
+  @keyframes bump { 40% { transform: scale(1.18); } }
+
+  /* ---------- main ---------- */
+  .main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  #scroll { flex: 1; overflow-y: auto; scroll-behavior: smooth; }
+  #messages { max-width: 860px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 40px) 16px; display: flex; flex-direction: column; gap: 22px; min-height: 100%; }
+  .row { display: flex; gap: 12px; align-items: flex-start; }
+  .row.user { justify-content: flex-end; }
+  .avatar { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--pine); display: grid; place-items: center; margin-top: 1px; }
+  .avatar svg { width: 20px; height: 20px; }
+  .content { min-width: 0; flex: 1; }
+  .bubble { padding: 11px 17px; border-radius: 20px; white-space: pre-wrap; word-wrap: break-word; line-height: 1.55; }
+  .user .bubble { background: var(--pine); color: #fff; border-bottom-right-radius: 6px; max-width: min(85%, 560px); }
+  .bot .bubble { background: var(--paper); border: 1px solid var(--line); border-top-left-radius: 6px; display: inline-block; max-width: 100%; }
+  .bot .bubble.err { border-color: var(--red); color: var(--red); }
+  .bot .bubble.none { display: inline-flex; align-items: center; gap: 10px; border-style: dashed; color: var(--ink-2); font-weight: 600; }
+  .bot .bubble.none svg { width: 20px; height: 20px; flex: none; color: var(--mute); }
+  .used { font-size: 12.5px; color: var(--mute); margin: 8px 0 0 4px; }
+  .typing { display: inline-flex; gap: 5px; padding: 7px 2px; }
+  .typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); opacity: .35; animation: blink 1.1s infinite ease-in-out; }
+  .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; transform: none; } 40% { opacity: 1; transform: translateY(-3px); } }
+
+  /* welcome */
+  .welcome { margin: auto; padding: 20px 0 50px; max-width: 640px; width: 100%; }
+  .welcome h1 { margin: 0 0 10px; font: 700 clamp(32px, 5.5vw, 48px)/1.08 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
+  .welcome p { margin: 0 0 28px; color: var(--ink-2); font-size: 17px; max-width: 46ch; }
+  .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .chip { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--line); background: var(--paper); border-radius: var(--r); padding: 14px 16px; text-align: left; font-size: 15px; line-height: 1.35; transition: border-color .15s, transform .15s, box-shadow .15s; }
+  .chip .k { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--leaf-d); font-weight: 700; }
+  .chip:hover { border-color: var(--leaf); transform: translateY(-2px); box-shadow: var(--lift); }
+  @media (max-width: 520px) { .chips { grid-template-columns: 1fr; } }
+
+  /* product cards in chat */
+  .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; margin-top: 12px; }
+  .item { display: grid; grid-template-columns: 92px 1fr; gap: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; transition: box-shadow .15s, border-color .15s; }
+  .item:hover { box-shadow: var(--lift); border-color: var(--mint-2); }
+  .pic { width: 92px; height: 92px; border-radius: 12px; display: grid; place-items: center; font-size: 40px; position: relative; overflow: hidden; }
+  .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .item h3 { margin: 0; font-size: 15.5px; font-weight: 650; line-height: 1.3; }
+  .sub { color: var(--mute); font-size: 13px; }
+  .meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+  .meta .star { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; }
+  .meta .star svg { width: 13px; height: 13px; color: #e5a21a; }
+  .stock { font-weight: 700; font-size: 12.5px; } .stock.ok { color: var(--leaf-d); } .stock.low { color: var(--red); } .stock.out { color: var(--mute); }
+  .pricebar { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .price { font: 700 22px/1.1 var(--serif); letter-spacing: -.01em; }
+  .mrp { color: var(--mute); text-decoration: line-through; font-size: 13px; }
+  .off { color: var(--leaf-d); font-weight: 800; font-size: 13px; }
+  .act { margin-top: 8px; }
+  .add { width: 100%; border: 0; background: var(--leaf); color: #fff; border-radius: 10px; padding: 8px 10px; font-weight: 700; font-size: 14.5px; transition: background .15s; }
+  .add:hover { background: var(--leaf-d); }
+  .add:disabled { background: var(--line); color: var(--mute); cursor: not-allowed; }
+  .stepper { display: flex; align-items: center; justify-content: space-between; border-radius: 10px; background: var(--leaf-soft); border: 1.5px solid var(--leaf); }
+  .stepper button { width: 42px; height: 34px; border: 0; background: none; font-size: 20px; font-weight: 700; color: var(--leaf-d); }
+  .stepper b { font-size: 15px; } .stepper small { color: var(--ink-2); font-size: 12px; margin-left: 4px; font-weight: 500; }
+
+  /* composer */
+  .dock { padding: 6px clamp(16px, 4vw, 40px) 18px; background: linear-gradient(to top, var(--bg) 72%, transparent); }
+  .dock-in { max-width: 860px; margin: 0 auto; }
+  .mcats { display: none; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: none; }
+  .mcats::-webkit-scrollbar { display: none; }
+  .cat { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 6px 13px 6px 9px; font-size: 14px; font-weight: 600; }
+  .cat:disabled { opacity: .5; }
+  form.composer { display: flex; align-items: center; gap: 6px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 18px; padding: 7px 7px 7px 8px; box-shadow: var(--lift); transition: border-color .15s; }
+  form.composer:focus-within { border-color: var(--leaf); }
+  .composer input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit; padding: 10px 6px; outline: none; }
+  .composer input::placeholder { color: var(--mute); }
+  .ibtn { width: 44px; height: 44px; border-radius: 13px; border: 0; background: transparent; display: grid; place-items: center; flex: none; color: var(--ink-2); transition: background .15s; }
+  .ibtn:hover { background: var(--leaf-soft); color: var(--leaf-d); }
+  .ibtn svg { width: 22px; height: 22px; }
+  .ibtn.go { background: var(--pine); color: #fff; }
+  .ibtn.go:hover { background: var(--pine-2); color: #fff; }
+  .ibtn:disabled { opacity: .4; cursor: not-allowed; }
+  #mic.rec { background: var(--red); color: #fff; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(207,68,48,.5); } 100% { box-shadow: 0 0 0 14px rgba(207,68,48,0); } }
+  .listen { display: none; flex: 1; align-items: center; gap: 12px; padding: 0 8px; color: var(--ink-2); font-weight: 600; }
+  .composer.listening input { display: none; } .composer.listening .listen { display: flex; }
+  .bars { display: inline-flex; align-items: center; gap: 3px; height: 24px; }
+  .bars i { width: 3px; border-radius: 2px; background: var(--red); height: 8px; animation: bar .9s infinite ease-in-out; }
+  .bars i:nth-child(2) { animation-delay: .1s; } .bars i:nth-child(3) { animation-delay: .2s; } .bars i:nth-child(4) { animation-delay: .3s; } .bars i:nth-child(5) { animation-delay: .4s; }
+  @keyframes bar { 0%, 100% { height: 6px; } 50% { height: 22px; } }
+  .status { text-align: center; font-size: 12.5px; color: var(--mute); min-height: 20px; padding-top: 7px; }
+
+  /* cart drawer */
+  #scrim { position: fixed; inset: 0; background: rgba(8,24,22,.55); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; }
+  #drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(430px, 100vw); background: var(--paper); transform: translateX(100%); transition: transform .28s cubic-bezier(.2,.8,.2,1); z-index: 21; display: flex; flex-direction: column; }
+  body.cart-open #scrim { opacity: 1; pointer-events: auto; }
+  body.cart-open #drawer { transform: none; box-shadow: -20px 0 50px -20px rgba(0,0,0,.4); }
+  .dhead { display: flex; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+  .dhead h2 { margin: 0; font: 700 24px/1 var(--serif); letter-spacing: -.01em; }
+  #cartBody { flex: 1; overflow-y: auto; padding: 4px 22px; }
+  .line { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .line .pic { width: 56px; height: 56px; font-size: 25px; }
+  .line strong { font-size: 14.5px; line-height: 1.3; display: block; }
+  .qty { display: inline-flex; align-items: center; gap: 2px; margin-top: 6px; border: 1px solid var(--line); border-radius: 999px; }
+  .qty button { width: 28px; height: 28px; border: 0; background: none; font-size: 17px; font-weight: 700; color: var(--leaf-d); }
+  .qty span { min-width: 20px; text-align: center; font-weight: 700; font-size: 14px; }
+  .line .right { text-align: right; font-weight: 700; }
+  .link { border: 0; background: none; color: var(--mute); text-decoration: underline; font-size: 13px; padding: 4px 0; font-weight: 500; }
+  .link:hover { color: var(--red); }
+  .dfoot { padding: 18px 22px 22px; border-top: 1px solid var(--line); background: var(--bg); }
+  .total { display: flex; justify-content: space-between; align-items: baseline; color: var(--ink-2); }
+  .total b { font: 700 28px/1 var(--serif); color: var(--ink); }
+  .note { color: var(--mute); font-size: 12.5px; margin: 10px 0 4px; }
+  .checkout { display: block; box-sizing: border-box; text-align: center; text-decoration: none; margin: 14px 0 8px; padding: 13px 10px; font-size: 16px; }
+  .empty { text-align: center; padding: 80px 10px; color: var(--ink-2); }
+  .empty .pic { width: 76px; height: 76px; margin: 0 auto 16px; background: var(--leaf-soft); font-size: 34px; border-radius: 22px; }
+  .empty strong { display: block; color: var(--ink); font: 700 21px var(--serif); margin-bottom: 4px; }
+
+  #toast { position: fixed; left: 50%; bottom: 112px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; background: var(--pine); color: #fff; padding: 10px 18px; border-radius: 999px; transition: .25s; max-width: 90vw; z-index: 30; font-size: 14px; font-weight: 600; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    .side { display: none; } .top { display: flex; } .mcats { display: flex; }
+    .items { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) { .item { grid-template-columns: 78px 1fr; } .pic { width: 78px; height: 78px; } .row { gap: 9px; } .avatar { width: 30px; height: 30px; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 9h12l-1 11H6L5 9Z" fill="#f4b43c"/><path d="M8 9V8a3 3 0 0 1 6 0v1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M19 1.5l.9 2.1 2.1.9-2.1.9L19 7.5l-.9-2.1-2.1-.9 2.1-.9L19 1.5Z" fill="#fff"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 10.2a1 1 0 0 0 1 .8h8.4a1 1 0 0 0 1-.8L20 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19" r="1.4" fill="currentColor"/><circle cx="16.5" cy="19" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="m17 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8L12 2Z" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="shell">
+  <aside class="side" aria-label="Menu">
+    <div class="brand"><span class="mark"><svg><use href="#i-bag"/></svg></span><b>ShopSmart</b></div>
+    <button class="newbtn js-new" type="button"><svg><use href="#i-plus"/></svg>New chat</button>
+    <h4>Shop by category</h4>
+    <nav class="navlist js-cats" aria-label="Categories"></nav>
+    <div class="spacer"></div>
+    <button class="vrow js-voice" type="button" aria-pressed="true"><svg><use class="js-voice-icon" href="#i-sound"/></svg>Voice replies<span class="switch"></span></button>
+    <button class="cartcard js-cart" type="button" aria-label="Open cart">
+      <small><span data-cart-count>0</span> in your cart</small>
+      <b data-cart-total>Rs 0</b>
+      <span class="go"><svg><use href="#i-arrow"/></svg></span>
+    </button>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <div class="brand"><span class="mark"><svg><use href="#i-bag"/></svg></span><b>ShopSmart</b></div>
+      <div class="spacer"></div>
+      <button class="rbtn js-new" type="button" aria-label="New chat" title="New chat"><svg><use href="#i-plus"/></svg></button>
+      <button class="rbtn js-voice" type="button" aria-pressed="true" aria-label="Voice replies"><svg><use class="js-voice-icon" href="#i-sound"/></svg></button>
+      <button class="rbtn solid js-cart" type="button" aria-label="Open cart"><svg><use href="#i-cart"/></svg><span class="count" data-cart-count>0</span></button>
+    </header>
+
+    <div id="scroll"><div id="messages" aria-live="polite"></div></div>
+
+    <div class="dock"><div class="dock-in">
+      <div class="mcats js-cats" aria-label="Categories"></div>
+      <form class="composer" id="composer" autocomplete="off">
+        <button class="ibtn" id="mic" type="button" aria-label="Speak" title="Click to speak, click again to send"><svg><use href="#i-mic"/></svg></button>
+        <input type="text" id="input" placeholder="What are you looking for?" aria-label="Your message" maxlength="500">
+        <div class="listen"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span>Listening. Tap the mic to send.</div>
+        <button class="ibtn go" id="send" type="submit" aria-label="Send"><svg><use href="#i-up"/></svg></button>
+      </form>
+      <div class="status" id="status"></div>
+    </div></div>
+  </div>
+</div>
+
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Your cart">
+  <div class="dhead"><h2>Your cart</h2><span class="spacer"></span>
+    <button class="ibtn" id="closeCart" type="button" aria-label="Close cart" style="font-size:18px">✕</button></div>
+  <div id="cartBody"></div>
+  <div class="dfoot" id="cartFoot"></div>
+</aside>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const el = (tag, props = {}, ...kids) => {
+  const n = Object.assign(document.createElement(tag), props);
+  kids.flat().forEach(k => n.append(k));
+  return n;
+};
+const icon = (id, cls = "") => {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  if (cls) s.setAttribute("class", cls);
+  const u = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  u.setAttribute("href", "#" + id); s.append(u); return s;
+};
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+const NONE_TEXT = "No product found.";
+const state = { history: [], busy: false, cart: { items: [], count: 0, total_text: "Rs 0" }, voiceOn: store.get("voiceOn", "1") === "1" };
+const CAT_STYLE = {
+  Mobiles: ["📱", "#dce8fa"], Audio: ["🎧", "#eadcf8"], Laptops: ["💻", "#dae4ee"], Footwear: ["👟", "#fbe3d0"],
+  Kitchen: ["🍳", "#f8edc4"], Clothing: ["👕", "#f7dce4"], "Home Appliances": ["🔌", "#ddefd5"], Wearables: ["⌚", "#d9e4f6"],
+};
+const catStyle = c => CAT_STYLE[c] || ["🛍️", "#e3e9e7"];
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, opts);
+  if (!r.ok) {
+    let msg = r.statusText;
+    try { msg = (await r.json()).detail || msg; } catch {}
+    throw new Error(msg);
+  }
+  return r.json();
+}
+const post = (path, body) => api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+
+let toastTimer;
+function toast(text) {
+  const t = $("#toast"); t.textContent = text; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+const setStatus = t => { $("#status").textContent = t || ""; };
+const toBottom = () => { const s = $("#scroll"); s.scrollTop = s.scrollHeight; };
+const tidy = t => t.replace(/\[P?\w*\d+\]/g, "").replace(/\*\*|__|`/g, "").replace(/^[#>\s]*[-*•]\s+/gm, "• ").replace(/[ \t]{2,}/g, " ").trim();
+
+/* ---------- messages ---------- */
+function botRow(kids, cls = "") {
+  const content = el("div", { className: "content" }, el("div", { className: "bubble " + cls }, kids));
+  const row = el("div", { className: "row bot" }, el("div", { className: "avatar" }, icon("i-bag")), content);
+  $("#messages").append(row); toBottom();
+  return { row, content };
+}
+function userRow(text) {
+  $("#messages").append(el("div", { className: "row user" }, el("div", { className: "bubble", textContent: text })));
+  toBottom();
+}
+function welcome() {
+  const ask = [
+    ["Footwear", "Running shoes under 3000 rupees"], ["Audio", "Wireless earbuds with noise cancelling"],
+    ["Kitchen", "Show me air fryers"], ["Mobiles", "Compare the two cheapest smartphones"],
+  ];
+  $("#messages").append(el("div", { className: "welcome", id: "welcome" },
+    el("h1", { textContent: "Tell us what you need. We'll find it." }),
+    el("p", { textContent: "Type or speak. ShopSmart searches the catalogue, compares products and keeps your cart." }),
+    el("div", { className: "chips" }, ask.map(([k, t]) =>
+      el("button", { className: "chip", type: "button", onclick: () => send(t) },
+        el("span", { className: "k" }, catStyle(k)[0], k), t)))));
+}
+
+async function send(text) {
+  text = (text || "").trim();
+  if (!text || state.busy) return;
+  stopSpeaking();
+  const w = $("#welcome"); if (w) w.remove();
+  $("#input").value = "";
+  userRow(text);
+  setBusy(true);
+  const typing = botRow(el("span", { className: "typing" }, el("i"), el("i"), el("i")));
+  try {
+    const r = await post("/ask", { question: text, history: state.history });
+    typing.row.remove();
+    state.history = r.history.slice(-12);
+    const none = r.answer.trim().replace(/\.$/, "").toLowerCase() === "no product found";
+    const msg = none ? botRow([icon("i-search"), NONE_TEXT], "none") : botRow(tidy(r.answer));
+    if (r.products.length && !none) msg.content.append(el("div", { className: "items" }, r.products.map(itemCard)));
+    if (r.tools_used.length) msg.content.append(el("div", { className: "used", textContent: "Checked: " + [...new Set(r.tools_used)].map(t => t.replace(/_/g, " ")).join(", ") }));
+    if (r.cart_changed) { await loadCart(); toast("Cart updated"); }
+    toBottom();
+    speak(none ? NONE_TEXT : r.answer);
+  } catch (e) {
+    typing.row.remove();
+    botRow("Couldn't reach the shop: " + e.message, "err");
+  } finally {
+    setBusy(false);
+    $("#input").focus({ preventScroll: true });
+  }
+}
+function setBusy(b) {
+  state.busy = b; $("#send").disabled = b; $("#mic").disabled = b && !recorder;
+  $$(".nav, .cat").forEach(c => { c.disabled = b; });
+  setStatus(b ? "Looking through the catalogue…" : "");
+}
+$("#composer").addEventListener("submit", e => { e.preventDefault(); send($("#input").value); });
+
+/* ---------- voice out ---------- */
+function cleanForSpeech(t) {
+  return t.replace(/\[P?\w*\d+\]/g, "")
+    .replace(/(?:Rs\.?|₹)\s*([\d,]+(?:\.\d+)?)/g, "$1 rupees")
+    .replace(/\bMRP\b/g, "M R P")
+    .replace(/[*_`#>|]+/g, " ").replace(/\s+/g, " ").trim();
+}
+function speak(text) {
+  if (!state.voiceOn || !("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(new SpeechSynthesisUtterance(cleanForSpeech(text)));
+}
+function stopSpeaking() { if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+function paintVoice() {
+  $$(".js-voice").forEach(b => {
+    b.setAttribute("aria-pressed", state.voiceOn);
+    b.title = state.voiceOn ? "Voice replies on (click to mute)" : "Voice replies off (click to unmute)";
+  });
+  $$(".js-voice-icon").forEach(u => u.setAttribute("href", state.voiceOn ? "#i-sound" : "#i-mute"));
+}
+$$(".js-voice").forEach(b => b.addEventListener("click", () => {
+  state.voiceOn = !state.voiceOn; store.set("voiceOn", state.voiceOn ? "1" : "0");
+  if (!state.voiceOn) stopSpeaking();
+  paintVoice();
+}));
+
+/* ---------- voice in ---------- */
+let recorder = null, chunks = [], stream = null, recStart = 0;
+const micBtn = $("#mic");
+async function toggleMic() {
+  if (recorder) { recorder.stop(); return; }
+  if (state.busy) return;
+  if (!navigator.mediaDevices || !window.MediaRecorder) { toast("This browser can't record audio. Type instead."); return; }
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch { toast("Microphone is blocked. Allow it in the address bar, or type instead."); return; }
+  stopSpeaking();
+  chunks = [];
+  recorder = new MediaRecorder(stream);
+  recorder.ondataavailable = e => e.data.size && chunks.push(e.data);
+  recorder.onstop = async () => {
+    stream.getTracks().forEach(t => t.stop());
+    const type = recorder.mimeType || "audio/webm";
+    recorder = null; micBtn.classList.remove("rec"); $("#composer").classList.remove("listening"); micBtn.setAttribute("aria-label", "Speak");
+    const blob = new Blob(chunks, { type });
+    if (blob.size < 1500) { setStatus(""); toast("Didn't hear anything. Try again."); return; }
+    setStatus("Turning your voice into text…"); setBusy(true);
+    try {
+      const ext = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm";
+      const fd = new FormData(); fd.append("audio", blob, "question." + ext); fd.append("seconds", ((performance.now() - recStart) / 1000).toFixed(2));
+      const r = await api("/transcribe", { method: "POST", body: fd });
+      setBusy(false);
+      if (!r.text) { toast("Couldn't understand that. Try again, or type."); return; }
+      send(r.text);
+    } catch (e) {
+      setBusy(false); botRow("Voice input failed: " + e.message + ". Type your request instead.", "err");
+    }
+  };
+  recStart = performance.now(); recorder.start();
+  micBtn.classList.add("rec"); $("#composer").classList.add("listening"); micBtn.setAttribute("aria-label", "Stop and send");
+  setStatus("");
+}
+micBtn.addEventListener("click", toggleMic);
+
+/* ---------- product cards ---------- */
+function pic(p) {
+  const [emoji, bg] = catStyle(p.category);
+  const a = el("div", { className: "pic", style: `background:${bg}` });
+  if (p.image && /^(https?:\/\/|\/static\/)/.test(p.image)) a.append(el("img", { src: p.image, alt: "", loading: "lazy" }));
+  else a.append(emoji);
+  return a;
+}
+const inCartQty = id => (state.cart.items.find(i => i.id === id) || {}).quantity || 0;
+function paintAction(box, p) {
+  const n = inCartQty(p.id);
+  box.replaceChildren();
+  if (p.stock <= 0) { box.append(el("button", { className: "add", type: "button", disabled: true, textContent: "Out of stock" })); return; }
+  if (!n) { box.append(el("button", { className: "add", type: "button", textContent: "Add to cart", onclick: () => addToCart(p) })); return; }
+  box.append(el("div", { className: "stepper" },
+    el("button", { type: "button", textContent: "−", ariaLabel: "Remove one", onclick: () => cartCall("/cart/remove", { product_id: p.id, quantity: 1 }) }),
+    el("span", {}, el("b", { textContent: n }), el("small", { textContent: "in cart" })),
+    el("button", { type: "button", textContent: "+", ariaLabel: "Add one more", onclick: () => addToCart(p, true) })));
+}
+function itemCard(p) {
+  const save = p.mrp > p.price ? Math.round((1 - p.price / p.mrp) * 100) : 0;
+  const stock = p.stock <= 0 ? ["out", "Out of stock"] : p.stock <= 5 ? ["low", `Only ${p.stock} left`] : ["ok", "In stock"];
+  const act = el("div", { className: "act" }); act.dataset.pid = p.id; act._p = p; paintAction(act, p);
+  return el("article", { className: "item" }, pic(p), el("div", { className: "info" },
+    el("h3", { textContent: p.name }),
+    el("div", { className: "sub", textContent: [p.brand, p.category].filter(Boolean).join(" · ") }),
+    el("div", { className: "meta" },
+      el("span", { className: "star" }, icon("i-star"), String(p.rating)),
+      el("span", { textContent: `${p.reviews.toLocaleString("en-IN")} reviews` }),
+      el("span", { className: "stock " + stock[0], textContent: stock[1] })),
+    el("div", { className: "pricebar" }, el("span", { className: "price", textContent: p.price_text }),
+      save ? el("span", { className: "mrp", textContent: p.mrp_text }) : "",
+      save ? el("span", { className: "off", textContent: `${save}% off` }) : ""),
+    act));
+}
+function repaintCards() { $$(".act[data-pid]").forEach(a => paintAction(a, a._p)); }
+
+/* ---------- cart ---------- */
+async function loadCart(bump = true) {
+  try { state.cart = await api("/cart/items"); } catch {}
+  $$("[data-cart-count]").forEach(n => {
+    n.textContent = state.cart.count;
+    if (bump) { n.classList.remove("bump"); void n.offsetWidth; n.classList.add("bump"); }
+  });
+  $$("[data-cart-total]").forEach(n => { n.textContent = state.cart.total_text || "Rs 0"; });
+  repaintCards(); renderCart();
+}
+const CART_ERR = /^(NOT_FOUND|OUT_OF_STOCK|LIMIT|NOT_IN_CART|AMBIGUOUS|Error)/;
+async function cartCall(path, body, okMsg) {
+  try {
+    const r = await post(path, body);
+    if (CART_ERR.test(r.cart)) toast(r.cart.split("\n")[0].replace(/^[A-Z_]+:\s*/, "")); else if (okMsg) toast(okMsg);
+  } catch (e) { toast("Cart error: " + e.message); }
+  await loadCart();
+}
+const addToCart = (p, quiet) => cartCall("/cart/add", { product_id: p.id, quantity: 1 }, quiet ? "" : `Added ${p.name}`);
+function renderCart() {
+  const c = state.cart, body = $("#cartBody"), foot = $("#cartFoot");
+  body.replaceChildren(); foot.replaceChildren();
+  if (!c.items.length) {
+    body.append(el("div", { className: "empty" }, el("div", { className: "pic", textContent: "🛒" }),
+      el("strong", { textContent: "Your cart is empty" }), "Ask for a product, then tap Add to cart."));
+    return;
+  }
+  c.items.forEach(i => body.append(el("div", { className: "line" }, pic(i),
+    el("div", {}, el("strong", { textContent: i.name }), el("div", { className: "sub", textContent: i.price_text + " each" }),
+      el("div", { className: "qty" },
+        el("button", { type: "button", textContent: "−", ariaLabel: "Remove one", onclick: () => cartCall("/cart/remove", { product_id: i.id, quantity: 1 }) }),
+        el("span", { textContent: i.quantity }),
+        el("button", { type: "button", textContent: "+", ariaLabel: "Add one more", onclick: () => cartCall("/cart/add", { product_id: i.id, quantity: 1 }) }))),
+    el("div", { className: "right" }, el("div", { textContent: i.subtotal_text }),
+      el("button", { className: "link", type: "button", textContent: "Remove", onclick: () => cartCall("/cart/remove", { product_id: i.id, quantity: 0 }) })))));
+  foot.append(
+    el("div", { className: "total" }, el("span", { textContent: `Total (${c.count} item${c.count === 1 ? "" : "s"})` }), el("b", { textContent: c.total_text })),
+    el("a", { className: "add checkout", href: "/checkout", textContent: "Checkout" }),
+    el("button", { className: "link", type: "button", textContent: "Empty cart", onclick: () => cartCall("/cart/remove", { product_id: "all", quantity: 0 }) }));
+}
+const openCart = () => document.body.classList.add("cart-open");
+const closeCart = () => document.body.classList.remove("cart-open");
+$$(".js-cart").forEach(b => b.addEventListener("click", openCart));
+$("#closeCart").addEventListener("click", closeCart);
+$("#scrim").addEventListener("click", closeCart);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeCart();
+  if (e.key === "/" && document.activeElement !== $("#input") && !e.ctrlKey && !e.metaKey) { e.preventDefault(); $("#input").focus(); }
+});
+
+/* ---------- new chat + categories ---------- */
+$$(".js-new").forEach(b => b.addEventListener("click", () => {
+  if (recorder) recorder.stop();
+  stopSpeaking(); state.history = []; setBusy(false);
+  $("#messages").replaceChildren(); welcome(); $("#input").focus();
+}));
+async function loadCats() {
+  try {
+    const cfg = await api("/config");
+    $$(".js-cats").forEach(box => {
+      const side = box.classList.contains("navlist");
+      box.replaceChildren(...cfg.categories.map(c => {
+        const emoji = catStyle(c)[0];
+        return side
+          ? el("button", { className: "nav", type: "button", onclick: () => send(`Show me ${c}`) }, el("span", { className: "e", textContent: emoji }), c)
+          : el("button", { className: "cat", type: "button", onclick: () => send(`Show me ${c}`) }, el("span", { textContent: emoji }), c);
+      }));
+    });
+  } catch {}
+}
+
+/* ---------- start ---------- */
+paintVoice(); welcome(); loadCart(false); loadCats();
+$("#input").focus();
+</script>
+</body>
+</html>

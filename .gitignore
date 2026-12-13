@@ -1,0 +1,12 @@
+﻿.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+chroma_db/
+logs/
+data/orders.json
+data/cart.json
+*.zip
+loadtest/results_*.csv
+body.json

@@ -1,0 +1,1977 @@
+[
+  {
+    "id": "P001",
+    "name": "Novaphone X5 5G",
+    "brand": "Nova",
+    "category": "Mobiles",
+    "price": 24999,
+    "mrp": 27999,
+    "rating": 4.4,
+    "reviews": 3120,
+    "stock": 25,
+    "description": "A smooth 5G smartphone with a bright 120Hz AMOLED screen and a long-lasting battery, ideal for everyday use and gaming.",
+    "specs": {
+      "RAM": "8GB",
+      "Storage": "128GB",
+      "Display": "6.6 inch AMOLED 120Hz",
+      "Battery": "5000mAh",
+      "Camera": "50MP"
+    },
+    "tags": [
+      "smartphone",
+      "5g",
+      "amoled",
+      "gaming"
+    ],
+    "image": "/static/img/P001.png"
+  },
+  {
+    "id": "P002",
+    "name": "Novaphone Lite 4G",
+    "brand": "Nova",
+    "category": "Mobiles",
+    "price": 8999,
+    "mrp": 10499,
+    "rating": 4.0,
+    "reviews": 5410,
+    "stock": 60,
+    "description": "An affordable 4G phone with a big battery for calls, video and social media.",
+    "specs": {
+      "RAM": "4GB",
+      "Storage": "64GB",
+      "Display": "6.5 inch HD+",
+      "Battery": "5000mAh",
+      "Camera": "13MP"
+    },
+    "tags": [
+      "budget phone",
+      "4g",
+      "long battery"
+    ],
+    "image": "/static/img/P002.png"
+  },
+  {
+    "id": "P003",
+    "name": "Zephyr Z9 Pro",
+    "brand": "Zephyr",
+    "category": "Mobiles",
+    "price": 54999,
+    "mrp": 59999,
+    "rating": 4.6,
+    "reviews": 1890,
+    "stock": 12,
+    "description": "A flagship phone with a top-tier processor, a 200MP camera and fast charging for power users and photographers.",
+    "specs": {
+      "RAM": "12GB",
+      "Storage": "256GB",
+      "Display": "6.7 inch LTPO 120Hz",
+      "Battery": "5500mAh",
+      "Camera": "200MP",
+      "Charging": "100W"
+    },
+    "tags": [
+      "flagship",
+      "camera phone",
+      "fast charging"
+    ],
+    "image": "/static/img/P003.png"
+  },
+  {
+    "id": "P004",
+    "name": "Zephyr Z3 5G",
+    "brand": "Zephyr",
+    "category": "Mobiles",
+    "price": 13499,
+    "mrp": 15999,
+    "rating": 4.2,
+    "reviews": 4020,
+    "stock": 40,
+    "description": "A value 5G phone with a clean software experience and a dependable battery.",
+    "specs": {
+      "RAM": "6GB",
+      "Storage": "128GB",
+      "Display": "6.6 inch FHD+ 90Hz",
+      "Battery": "5000mAh",
+      "Camera": "50MP"
+    },
+    "tags": [
+      "5g",
+      "mid range",
+      "value"
+    ],
+    "image": "/static/img/P004.png"
+  },
+  {
+    "id": "P005",
+    "name": "Lumio Snap 108",
+    "brand": "Lumio",
+    "category": "Mobiles",
+    "price": 29999,
+    "mrp": 32999,
+    "rating": 4.5,
+    "reviews": 2210,
+    "stock": 18,
+    "description": "A camera-focused phone with a 108MP sensor and optical stabilisation, great for photos and videos under 30000 rupees.",
+    "specs": {
+      "RAM": "8GB",
+      "Storage": "256GB",
+      "Display": "6.5 inch AMOLED",
+      "Battery": "4800mAh",
+      "Camera": "108MP OIS"
+    },
+    "tags": [
+      "camera phone",
+      "photography",
+      "oled"
+    ],
+    "image": "/static/img/P005.png"
+  },
+  {
+    "id": "P006",
+    "name": "Brightbook Air 14",
+    "brand": "Brightbook",
+    "category": "Laptops",
+    "price": 49990,
+    "mrp": 56990,
+    "rating": 4.4,
+    "reviews": 1540,
+    "stock": 15,
+    "description": "A thin and light 14 inch laptop with all-day battery life for work, study and travel.",
+    "specs": {
+      "RAM": "8GB",
+      "Storage": "512GB SSD",
+      "Display": "14 inch FHD",
+      "Weight": "1.3kg",
+      "Battery": "12 hours"
+    },
+    "tags": [
+      "ultrabook",
+      "lightweight",
+      "office"
+    ],
+    "image": "/static/img/P006.png"
+  },
+  {
+    "id": "P007",
+    "name": "Brightbook Pro 16",
+    "brand": "Brightbook",
+    "category": "Laptops",
+    "price": 89990,
+    "mrp": 99990,
+    "rating": 4.6,
+    "reviews": 870,
+    "stock": 6,
+    "description": "A powerful 16 inch laptop with dedicated graphics and a fast 165Hz display for creators and gamers.",
+    "specs": {
+      "RAM": "16GB",
+      "Storage": "1TB SSD",
+      "Display": "16 inch QHD 165Hz",
+      "Graphics": "Dedicated 6GB",
+      "Weight": "2.2kg"
+    },
+    "tags": [
+      "creator",
+      "gaming",
+      "high performance"
+    ],
+    "image": "/static/img/P007.png"
+  },
+  {
+    "id": "P008",
+    "name": "Codex Student 15",
+    "brand": "Codex",
+    "category": "Laptops",
+    "price": 32990,
+    "mrp": 38990,
+    "rating": 4.1,
+    "reviews": 2760,
+    "stock": 30,
+    "description": "A reliable 15.6 inch laptop for students and online classes at a friendly price.",
+    "specs": {
+      "RAM": "8GB",
+      "Storage": "256GB SSD",
+      "Display": "15.6 inch FHD",
+      "Weight": "1.8kg",
+      "Battery": "8 hours"
+    },
+    "tags": [
+      "student",
+      "budget laptop",
+      "online classes"
+    ],
+    "image": "/static/img/P008.png"
+  },
+  {
+    "id": "P009",
+    "name": "Codex Gamer X",
+    "brand": "Codex",
+    "category": "Laptops",
+    "price": 74990,
+    "mrp": 84990,
+    "rating": 4.5,
+    "reviews": 990,
+    "stock": 0,
+    "description": "A gaming laptop with a 144Hz screen, dedicated graphics and strong cooling for modern games.",
+    "specs": {
+      "RAM": "16GB",
+      "Storage": "512GB SSD",
+      "Display": "15.6 inch FHD 144Hz",
+      "Graphics": "Dedicated 6GB",
+      "Weight": "2.3kg"
+    },
+    "tags": [
+      "gaming laptop",
+      "144hz",
+      "rgb keyboard"
+    ],
+    "image": "/static/img/P009.png"
+  },
+  {
+    "id": "P010",
+    "name": "Zephyr Slate 2-in-1",
+    "brand": "Zephyr",
+    "category": "Laptops",
+    "price": 62990,
+    "mrp": 69990,
+    "rating": 4.3,
+    "reviews": 640,
+    "stock": 9,
+    "description": "A touchscreen 2-in-1 laptop with pen support, perfect for note taking, drawing and presentations.",
+    "specs": {
+      "RAM": "16GB",
+      "Storage": "512GB SSD",
+      "Display": "13.5 inch touch",
+      "Weight": "1.4kg",
+      "Extras": "Pen support"
+    },
+    "tags": [
+      "2-in-1",
+      "touchscreen",
+      "pen"
+    ],
+    "image": "/static/img/P010.png"
+  },
+  {
+    "id": "P011",
+    "name": "BassBuds Neo",
+    "brand": "Boomtone",
+    "category": "Audio",
+    "price": 2999,
+    "mrp": 4499,
+    "rating": 4.3,
+    "reviews": 8900,
+    "stock": 80,
+    "description": "True wireless earbuds with active noise cancellation, deep bass and a 30 hour battery case.",
+    "specs": {
+      "Type": "True wireless earbuds",
+      "ANC": "Yes",
+      "Battery": "30 hours with case",
+      "Water resistance": "IPX4"
+    },
+    "tags": [
+      "earbuds",
+      "noise cancelling",
+      "bluetooth",
+      "wireless"
+    ],
+    "image": "/static/img/P011.png"
+  },
+  {
+    "id": "P012",
+    "name": "BassBuds Lite",
+    "brand": "Boomtone",
+    "category": "Audio",
+    "price": 1299,
+    "mrp": 1999,
+    "rating": 4.0,
+    "reviews": 12400,
+    "stock": 150,
+    "description": "Budget true wireless earbuds with clear calls and punchy sound.",
+    "specs": {
+      "Type": "True wireless earbuds",
+      "ANC": "No",
+      "Battery": "20 hours with case",
+      "Water resistance": "IPX4"
+    },
+    "tags": [
+      "earbuds",
+      "budget",
+      "bluetooth",
+      "wireless"
+    ],
+    "image": "/static/img/P012.png"
+  },
+  {
+    "id": "P013",
+    "name": "StudioMax Over-Ear",
+    "brand": "Boomtone",
+    "category": "Audio",
+    "price": 7499,
+    "mrp": 9999,
+    "rating": 4.5,
+    "reviews": 2310,
+    "stock": 22,
+    "description": "Comfortable over-ear wireless headphones with strong noise cancellation and a 60 hour battery.",
+    "specs": {
+      "Type": "Over-ear wireless headphones",
+      "ANC": "Yes",
+      "Battery": "60 hours",
+      "Connectivity": "Bluetooth 5.3"
+    },
+    "tags": [
+      "headphones",
+      "noise cancelling",
+      "long battery",
+      "wireless"
+    ],
+    "image": "/static/img/P013.png"
+  },
+  {
+    "id": "P014",
+    "name": "PartyBlast 40W Speaker",
+    "brand": "Soundora",
+    "category": "Audio",
+    "price": 4499,
+    "mrp": 5999,
+    "rating": 4.2,
+    "reviews": 3300,
+    "stock": 35,
+    "description": "A loud portable Bluetooth speaker with party lights and splash-proof build.",
+    "specs": {
+      "Type": "Portable Bluetooth speaker",
+      "Power": "40W",
+      "Water resistance": "IPX7",
+      "Battery": "12 hours"
+    },
+    "tags": [
+      "speaker",
+      "party",
+      "waterproof",
+      "bluetooth"
+    ],
+    "image": "/static/img/P014.png"
+  },
+  {
+    "id": "P015",
+    "name": "Soundora Wired Earphones",
+    "brand": "Soundora",
+    "category": "Audio",
+    "price": 599,
+    "mrp": 899,
+    "rating": 3.9,
+    "reviews": 15600,
+    "stock": 300,
+    "description": "Simple wired earphones with a microphone and a tangle-free cable.",
+    "specs": {
+      "Type": "Wired earphones",
+      "Mic": "Yes",
+      "Cable": "1.2m"
+    },
+    "tags": [
+      "wired",
+      "earphones",
+      "cheap"
+    ],
+    "image": "/static/img/P015.png"
+  },
+  {
+    "id": "P016",
+    "name": "FitPulse Band 7",
+    "brand": "Fitora",
+    "category": "Wearables",
+    "price": 2499,
+    "mrp": 3499,
+    "rating": 4.1,
+    "reviews": 9100,
+    "stock": 90,
+    "description": "A slim fitness band with heart rate, sleep tracking and a 14 day battery.",
+    "specs": {
+      "Display": "1.47 inch AMOLED",
+      "Battery": "14 days",
+      "Water resistance": "5ATM",
+      "Sensors": "Heart rate, SpO2"
+    },
+    "tags": [
+      "fitness band",
+      "sleep tracking",
+      "long battery"
+    ],
+    "image": "/static/img/P016.png"
+  },
+  {
+    "id": "P017",
+    "name": "FitPulse Watch S",
+    "brand": "Fitora",
+    "category": "Wearables",
+    "price": 6999,
+    "mrp": 9999,
+    "rating": 4.3,
+    "reviews": 4300,
+    "stock": 45,
+    "description": "A smartwatch with AMOLED display, built-in GPS and Bluetooth calling.",
+    "specs": {
+      "Display": "1.78 inch AMOLED",
+      "GPS": "Built-in",
+      "Calling": "Bluetooth",
+      "Battery": "7 days"
+    },
+    "tags": [
+      "smartwatch",
+      "gps",
+      "calling"
+    ],
+    "image": "/static/img/P017.png"
+  },
+  {
+    "id": "P018",
+    "name": "Chronex Ultra",
+    "brand": "Chronex",
+    "category": "Wearables",
+    "price": 17999,
+    "mrp": 21999,
+    "rating": 4.6,
+    "reviews": 980,
+    "stock": 10,
+    "description": "A rugged adventure smartwatch with dual-band GPS, sapphire glass and 20 day battery.",
+    "specs": {
+      "GPS": "Dual-band",
+      "Glass": "Sapphire",
+      "Battery": "20 days",
+      "Water resistance": "10ATM"
+    },
+    "tags": [
+      "rugged",
+      "outdoor",
+      "premium",
+      "sports watch"
+    ],
+    "image": "/static/img/P018.png"
+  },
+  {
+    "id": "P019",
+    "name": "KidTrack Watch",
+    "brand": "Fitora",
+    "category": "Wearables",
+    "price": 3299,
+    "mrp": 4299,
+    "rating": 4.0,
+    "reviews": 1210,
+    "stock": 28,
+    "description": "A kids smartwatch with GPS location, SOS button and two-way calling for parents.",
+    "specs": {
+      "GPS": "Yes",
+      "SOS": "Yes",
+      "Calling": "Two-way",
+      "Battery": "3 days"
+    },
+    "tags": [
+      "kids",
+      "gps tracker",
+      "safety"
+    ],
+    "image": "/static/img/P019.png"
+  },
+  {
+    "id": "P020",
+    "name": "Fitora Smart Ring",
+    "brand": "Fitora",
+    "category": "Wearables",
+    "price": 9999,
+    "mrp": 12999,
+    "rating": 4.2,
+    "reviews": 520,
+    "stock": 14,
+    "description": "A lightweight smart ring that tracks sleep, heart rate and daily activity.",
+    "specs": {
+      "Battery": "6 days",
+      "Water resistance": "10ATM",
+      "Sensors": "Heart rate, temperature"
+    },
+    "tags": [
+      "smart ring",
+      "sleep",
+      "minimal"
+    ],
+    "image": "/static/img/P020.png"
+  },
+  {
+    "id": "P021",
+    "name": "AeroRun Pro Running Shoes",
+    "brand": "Striderra",
+    "category": "Footwear",
+    "price": 2799,
+    "mrp": 3999,
+    "rating": 4.4,
+    "reviews": 6700,
+    "stock": 70,
+    "description": "Lightweight men's running shoes with a breathable mesh upper and cushioned sole for daily runs.",
+    "specs": {
+      "For": "Men",
+      "Sizes": "UK 6-11",
+      "Upper": "Breathable mesh",
+      "Sole": "Cushioned EVA"
+    },
+    "tags": [
+      "running",
+      "sports shoes",
+      "men",
+      "lightweight"
+    ],
+    "image": "/static/img/P021.png"
+  },
+  {
+    "id": "P022",
+    "name": "AeroRun Trail Women",
+    "brand": "Striderra",
+    "category": "Footwear",
+    "price": 3499,
+    "mrp": 4999,
+    "rating": 4.3,
+    "reviews": 1900,
+    "stock": 26,
+    "description": "Women's trail running shoes with a grippy outsole for hills and wet paths.",
+    "specs": {
+      "For": "Women",
+      "Sizes": "UK 3-8",
+      "Upper": "Rip-stop mesh",
+      "Sole": "Grip rubber"
+    },
+    "tags": [
+      "trail",
+      "running",
+      "women",
+      "outdoor"
+    ],
+    "image": "/static/img/P022.png"
+  },
+  {
+    "id": "P023",
+    "name": "CloudWalk White Sneakers",
+    "brand": "Urbanstep",
+    "category": "Footwear",
+    "price": 1799,
+    "mrp": 2499,
+    "rating": 4.1,
+    "reviews": 5200,
+    "stock": 85,
+    "description": "Clean white casual sneakers that go with jeans, chinos and everything else.",
+    "specs": {
+      "For": "Unisex",
+      "Sizes": "UK 5-11",
+      "Upper": "Synthetic leather",
+      "Colour": "White"
+    },
+    "tags": [
+      "casual",
+      "sneakers",
+      "white",
+      "everyday"
+    ],
+    "image": "/static/img/P023.png"
+  },
+  {
+    "id": "P024",
+    "name": "Classic Leather Oxford",
+    "brand": "Urbanstep",
+    "category": "Footwear",
+    "price": 3299,
+    "mrp": 4599,
+    "rating": 4.2,
+    "reviews": 1480,
+    "stock": 19,
+    "description": "Black genuine leather formal shoes for office and weddings.",
+    "specs": {
+      "For": "Men",
+      "Sizes": "UK 6-11",
+      "Upper": "Genuine leather",
+      "Colour": "Black"
+    },
+    "tags": [
+      "formal",
+      "office",
+      "leather",
+      "men"
+    ],
+    "image": "/static/img/P024.png"
+  },
+  {
+    "id": "P025",
+    "name": "FlexFlop Slides",
+    "brand": "Urbanstep",
+    "category": "Footwear",
+    "price": 699,
+    "mrp": 999,
+    "rating": 4.0,
+    "reviews": 9800,
+    "stock": 200,
+    "description": "Soft cushioned slides for home, pool and short walks.",
+    "specs": {
+      "For": "Unisex",
+      "Sizes": "UK 5-11",
+      "Material": "EVA foam"
+    },
+    "tags": [
+      "slippers",
+      "slides",
+      "home",
+      "pool"
+    ],
+    "image": "/static/img/P025.png"
+  },
+  {
+    "id": "P026",
+    "name": "Everyday Cotton T-Shirt (Pack of 3)",
+    "brand": "Threadly",
+    "category": "Clothing",
+    "price": 899,
+    "mrp": 1499,
+    "rating": 4.1,
+    "reviews": 13200,
+    "stock": 120,
+    "description": "Pack of three soft round-neck 100 percent cotton t-shirts in assorted colours.",
+    "specs": {
+      "Fabric": "100% cotton",
+      "Fit": "Regular",
+      "Sizes": "S-XXL",
+      "Pack": "3"
+    },
+    "tags": [
+      "tshirt",
+      "cotton",
+      "basics",
+      "men"
+    ],
+    "image": "/static/img/P026.png"
+  },
+  {
+    "id": "P027",
+    "name": "Slim Fit Stretch Jeans",
+    "brand": "Threadly",
+    "category": "Clothing",
+    "price": 1599,
+    "mrp": 2499,
+    "rating": 4.2,
+    "reviews": 7600,
+    "stock": 55,
+    "description": "Dark blue slim fit jeans with comfortable stretch for all-day wear.",
+    "specs": {
+      "Fabric": "Cotton blend with stretch",
+      "Fit": "Slim",
+      "Waist": "28-38"
+    },
+    "tags": [
+      "jeans",
+      "denim",
+      "men"
+    ],
+    "image": "/static/img/P027.png"
+  },
+  {
+    "id": "P028",
+    "name": "Quilted Winter Jacket",
+    "brand": "Threadly",
+    "category": "Clothing",
+    "price": 3499,
+    "mrp": 5499,
+    "rating": 4.4,
+    "reviews": 2100,
+    "stock": 16,
+    "description": "Warm quilted jacket with a detachable hood for cold winter days.",
+    "specs": {
+      "Fabric": "Polyester shell",
+      "Fill": "Thermal fibre",
+      "Sizes": "M-XXL",
+      "Hood": "Detachable"
+    },
+    "tags": [
+      "winter",
+      "jacket",
+      "warm"
+    ],
+    "image": "/static/img/P028.png"
+  },
+  {
+    "id": "P029",
+    "name": "Women's Linen Kurta",
+    "brand": "Threadly",
+    "category": "Clothing",
+    "price": 1299,
+    "mrp": 1999,
+    "rating": 4.3,
+    "reviews": 3400,
+    "stock": 38,
+    "description": "A breathable linen kurta with a relaxed fit, great for summer and festive days.",
+    "specs": {
+      "Fabric": "Linen blend",
+      "Fit": "Relaxed",
+      "Sizes": "S-XL"
+    },
+    "tags": [
+      "kurta",
+      "women",
+      "ethnic",
+      "summer"
+    ],
+    "image": "/static/img/P029.png"
+  },
+  {
+    "id": "P030",
+    "name": "Dry-Fit Gym Shorts",
+    "brand": "Threadly",
+    "category": "Clothing",
+    "price": 549,
+    "mrp": 899,
+    "rating": 4.0,
+    "reviews": 6100,
+    "stock": 140,
+    "description": "Quick-dry gym shorts with a zip pocket and stretchy waistband.",
+    "specs": {
+      "Fabric": "Polyester",
+      "Fit": "Regular",
+      "Pockets": "Zip pocket"
+    },
+    "tags": [
+      "gym",
+      "shorts",
+      "sports",
+      "men"
+    ],
+    "image": "/static/img/P030.png"
+  },
+  {
+    "id": "P031",
+    "name": "AirCrisp 4L Air Fryer",
+    "brand": "Homeva",
+    "category": "Kitchen",
+    "price": 5499,
+    "mrp": 7999,
+    "rating": 4.4,
+    "reviews": 8800,
+    "stock": 42,
+    "description": "A 4 litre air fryer that cooks crispy snacks with little or no oil and has 8 preset menus.",
+    "specs": {
+      "Capacity": "4 litres",
+      "Power": "1500W",
+      "Presets": "8",
+      "Basket": "Non-stick, dishwasher safe"
+    },
+    "tags": [
+      "air fryer",
+      "healthy cooking",
+      "oil free"
+    ],
+    "image": "/static/img/P031.png"
+  },
+  {
+    "id": "P032",
+    "name": "BlendPro 750W Mixer Grinder",
+    "brand": "Homeva",
+    "category": "Kitchen",
+    "price": 3299,
+    "mrp": 4599,
+    "rating": 4.2,
+    "reviews": 11200,
+    "stock": 60,
+    "description": "A 750 watt mixer grinder with three stainless steel jars for chutneys, masalas and juices.",
+    "specs": {
+      "Power": "750W",
+      "Jars": "3 stainless steel",
+      "Speed": "3 speed + pulse"
+    },
+    "tags": [
+      "mixer grinder",
+      "indian cooking"
+    ],
+    "image": "/static/img/P032.png"
+  },
+  {
+    "id": "P033",
+    "name": "Non-Stick Cookware Set (3 pcs)",
+    "brand": "Homeva",
+    "category": "Kitchen",
+    "price": 2199,
+    "mrp": 3299,
+    "rating": 4.1,
+    "reviews": 4700,
+    "stock": 48,
+    "description": "Three-piece induction-friendly non-stick cookware set with a kadai, tawa and frying pan.",
+    "specs": {
+      "Pieces": "3",
+      "Induction": "Yes",
+      "Coating": "Non-stick"
+    },
+    "tags": [
+      "cookware",
+      "induction",
+      "kadai"
+    ],
+    "image": "/static/img/P033.png"
+  },
+  {
+    "id": "P034",
+    "name": "Electric Kettle 1.8L",
+    "brand": "Homeva",
+    "category": "Kitchen",
+    "price": 1099,
+    "mrp": 1699,
+    "rating": 4.2,
+    "reviews": 9600,
+    "stock": 75,
+    "description": "A 1.8 litre stainless steel electric kettle with auto shut-off.",
+    "specs": {
+      "Capacity": "1.8 litres",
+      "Power": "1500W",
+      "Body": "Stainless steel"
+    },
+    "tags": [
+      "kettle",
+      "tea",
+      "coffee"
+    ],
+    "image": "/static/img/P034.png"
+  },
+  {
+    "id": "P035",
+    "name": "Steel Lunchbox Set",
+    "brand": "Homeva",
+    "category": "Kitchen",
+    "price": 799,
+    "mrp": 1199,
+    "rating": 4.3,
+    "reviews": 5300,
+    "stock": 95,
+    "description": "A leak-proof stainless steel lunchbox with three containers and a carry bag.",
+    "specs": {
+      "Containers": "3",
+      "Material": "Stainless steel",
+      "Bag": "Insulated"
+    },
+    "tags": [
+      "lunch box",
+      "office",
+      "school"
+    ],
+    "image": "/static/img/P035.png"
+  },
+  {
+    "id": "P036",
+    "name": "CoolBreeze 1.5 Ton Inverter AC",
+    "brand": "Aerio",
+    "category": "Home Appliances",
+    "price": 36990,
+    "mrp": 47990,
+    "rating": 4.3,
+    "reviews": 2650,
+    "stock": 8,
+    "description": "A 1.5 ton 5 star inverter split AC that cools fast and saves electricity.",
+    "specs": {
+      "Capacity": "1.5 ton",
+      "Rating": "5 star inverter",
+      "Type": "Split",
+      "Warranty": "1 year product, 10 years compressor"
+    },
+    "tags": [
+      "ac",
+      "inverter",
+      "cooling",
+      "energy saving"
+    ],
+    "image": "/static/img/P036.png"
+  },
+  {
+    "id": "P037",
+    "name": "PureAir Room Purifier",
+    "brand": "Aerio",
+    "category": "Home Appliances",
+    "price": 8999,
+    "mrp": 12999,
+    "rating": 4.3,
+    "reviews": 1750,
+    "stock": 20,
+    "description": "A HEPA air purifier for rooms up to 400 sq ft that removes dust, smoke and pollen.",
+    "specs": {
+      "Coverage": "400 sq ft",
+      "Filter": "True HEPA",
+      "Noise": "Under 50 dB"
+    },
+    "tags": [
+      "air purifier",
+      "hepa",
+      "allergy",
+      "pollution"
+    ],
+    "image": "/static/img/P037.png"
+  },
+  {
+    "id": "P038",
+    "name": "SpinWash 7kg Front Load",
+    "brand": "Aerio",
+    "category": "Home Appliances",
+    "price": 28990,
+    "mrp": 36990,
+    "rating": 4.4,
+    "reviews": 1980,
+    "stock": 11,
+    "description": "A 7 kg fully automatic front load washing machine with 15 wash programs.",
+    "specs": {
+      "Capacity": "7 kg",
+      "Type": "Front load",
+      "Programs": "15",
+      "Rating": "5 star"
+    },
+    "tags": [
+      "washing machine",
+      "front load"
+    ],
+    "image": "/static/img/P038.png"
+  },
+  {
+    "id": "P039",
+    "name": "StaySafe Robot Vacuum",
+    "brand": "Aerio",
+    "category": "Home Appliances",
+    "price": 14999,
+    "mrp": 21999,
+    "rating": 4.0,
+    "reviews": 1320,
+    "stock": 17,
+    "description": "A robot vacuum and mop with app control and automatic return to the dock.",
+    "specs": {
+      "Suction": "3000Pa",
+      "Battery": "150 minutes",
+      "Control": "App and voice"
+    },
+    "tags": [
+      "robot vacuum",
+      "cleaning",
+      "smart home"
+    ],
+    "image": "/static/img/P039.png"
+  },
+  {
+    "id": "P040",
+    "name": "TowerFan 40W",
+    "brand": "Aerio",
+    "category": "Home Appliances",
+    "price": 3499,
+    "mrp": 4799,
+    "rating": 4.1,
+    "reviews": 3900,
+    "stock": 52,
+    "description": "A quiet tower fan with remote control and three speed settings for bedrooms.",
+    "specs": {
+      "Power": "40W",
+      "Speeds": "3",
+      "Remote": "Yes",
+      "Noise": "Low"
+    },
+    "tags": [
+      "fan",
+      "tower fan",
+      "bedroom",
+      "summer"
+    ],
+    "image": "/static/img/P040.png"
+  },
+  {
+    "id": "P041",
+    "name": "Novaphone Max 5G",
+    "brand": "Nova",
+    "category": "Mobiles",
+    "price": 32999,
+    "mrp": 36999,
+    "rating": 4.5,
+    "reviews": 2210,
+    "stock": 18,
+    "description": "A big-screen 5G phone with fast 67W charging and a clean software experience.",
+    "specs": {
+      "RAM": "12GB",
+      "Storage": "256GB",
+      "Display": "6.7 inch AMOLED 120Hz",
+      "Battery": "5200mAh",
+      "Camera": "64MP"
+    },
+    "tags": [
+      "smartphone",
+      "5g",
+      "fast charging",
+      "big screen"
+    ],
+    "image": "/static/img/P041.png"
+  },
+  {
+    "id": "P042",
+    "name": "Lumio Snap Mini",
+    "brand": "Lumio",
+    "category": "Mobiles",
+    "price": 15999,
+    "mrp": 17999,
+    "rating": 4.2,
+    "reviews": 1480,
+    "stock": 30,
+    "description": "A compact phone that fits one hand, with a surprisingly good camera for the price.",
+    "specs": {
+      "RAM": "6GB",
+      "Storage": "128GB",
+      "Display": "6.1 inch OLED",
+      "Battery": "4300mAh",
+      "Camera": "50MP"
+    },
+    "tags": [
+      "smartphone",
+      "compact",
+      "camera"
+    ],
+    "image": "/static/img/P042.png"
+  },
+  {
+    "id": "P043",
+    "name": "Zephyr Z1 Budget",
+    "brand": "Zephyr",
+    "category": "Mobiles",
+    "price": 6999,
+    "mrp": 7999,
+    "rating": 4.0,
+    "reviews": 5120,
+    "stock": 60,
+    "description": "The simple, dependable phone for calls, WhatsApp and video, with a battery that lasts two days.",
+    "specs": {
+      "RAM": "4GB",
+      "Storage": "64GB",
+      "Display": "6.5 inch LCD 90Hz",
+      "Battery": "6000mAh",
+      "Camera": "13MP"
+    },
+    "tags": [
+      "smartphone",
+      "budget",
+      "battery"
+    ],
+    "image": "/static/img/P043.png"
+  },
+  {
+    "id": "P044",
+    "name": "Novaphone Flip Fold",
+    "brand": "Nova",
+    "category": "Mobiles",
+    "price": 74999,
+    "mrp": 84999,
+    "rating": 4.3,
+    "reviews": 640,
+    "stock": 6,
+    "description": "A pocket-size foldable with a flexible AMOLED screen for people who like to stand out.",
+    "specs": {
+      "RAM": "12GB",
+      "Storage": "256GB",
+      "Display": "6.7 inch foldable AMOLED",
+      "Battery": "4400mAh",
+      "Camera": "50MP"
+    },
+    "tags": [
+      "smartphone",
+      "foldable",
+      "premium"
+    ],
+    "image": "/static/img/P044.png"
+  },
+  {
+    "id": "P045",
+    "name": "Lumio Pro Camera Phone",
+    "brand": "Lumio",
+    "category": "Mobiles",
+    "price": 44999,
+    "mrp": 49999,
+    "rating": 4.6,
+    "reviews": 1890,
+    "stock": 12,
+    "description": "A photographer's phone with a 1-inch sensor, optical zoom and studio-style portraits.",
+    "specs": {
+      "RAM": "12GB",
+      "Storage": "256GB",
+      "Display": "6.6 inch AMOLED 120Hz",
+      "Battery": "5000mAh",
+      "Camera": "108MP"
+    },
+    "tags": [
+      "smartphone",
+      "camera",
+      "photography",
+      "premium"
+    ],
+    "image": "/static/img/P045.png"
+  },
+  {
+    "id": "P046",
+    "name": "Brightbook Go 13",
+    "brand": "Brightbook",
+    "category": "Laptops",
+    "price": 38990,
+    "mrp": 42990,
+    "rating": 4.3,
+    "reviews": 980,
+    "stock": 20,
+    "description": "A thin, light laptop that lasts a full working day, great for travel and office work.",
+    "specs": {
+      "Processor": "Core i5",
+      "RAM": "16GB",
+      "Storage": "512GB SSD",
+      "Display": "13.3 inch FHD",
+      "Weight": "1.2kg"
+    },
+    "tags": [
+      "laptop",
+      "lightweight",
+      "office",
+      "travel"
+    ],
+    "image": "/static/img/P046.png"
+  },
+  {
+    "id": "P047",
+    "name": "Codex Creator 16",
+    "brand": "Codex",
+    "category": "Laptops",
+    "price": 109990,
+    "mrp": 119990,
+    "rating": 4.6,
+    "reviews": 430,
+    "stock": 8,
+    "description": "A colour-accurate laptop with a dedicated GPU for video editing and design work.",
+    "specs": {
+      "Processor": "Core i7",
+      "RAM": "32GB",
+      "Storage": "1TB SSD",
+      "Display": "16 inch 4K OLED",
+      "GPU": "RTX 4060"
+    },
+    "tags": [
+      "laptop",
+      "video editing",
+      "design",
+      "creator"
+    ],
+    "image": "/static/img/P047.png"
+  },
+  {
+    "id": "P048",
+    "name": "Codex Basic 14",
+    "brand": "Codex",
+    "category": "Laptops",
+    "price": 25990,
+    "mrp": 28990,
+    "rating": 4.0,
+    "reviews": 2650,
+    "stock": 35,
+    "description": "An affordable laptop for classes, browsing and documents, with a solid keyboard.",
+    "specs": {
+      "Processor": "Ryzen 3",
+      "RAM": "8GB",
+      "Storage": "256GB SSD",
+      "Display": "14 inch HD",
+      "Weight": "1.5kg"
+    },
+    "tags": [
+      "laptop",
+      "budget",
+      "student"
+    ],
+    "image": "/static/img/P048.png"
+  },
+  {
+    "id": "P049",
+    "name": "Zephyr Tab Pro 11",
+    "brand": "Zephyr",
+    "category": "Laptops",
+    "price": 29990,
+    "mrp": 32990,
+    "rating": 4.4,
+    "reviews": 1120,
+    "stock": 16,
+    "description": "A tablet with a pen and keyboard option for note-taking, sketching and reading.",
+    "specs": {
+      "RAM": "8GB",
+      "Storage": "128GB",
+      "Display": "11 inch 120Hz",
+      "Battery": "8000mAh",
+      "Pen": "Supported"
+    },
+    "tags": [
+      "tablet",
+      "notes",
+      "drawing",
+      "student"
+    ],
+    "image": "/static/img/P049.png"
+  },
+  {
+    "id": "P050",
+    "name": "Brightbook Chromo 14",
+    "brand": "Brightbook",
+    "category": "Laptops",
+    "price": 21990,
+    "mrp": 23990,
+    "rating": 4.1,
+    "reviews": 760,
+    "stock": 25,
+    "description": "A fast, simple laptop for web apps and school, boots in seconds and stays cool.",
+    "specs": {
+      "Processor": "Celeron",
+      "RAM": "8GB",
+      "Storage": "128GB",
+      "Display": "14 inch FHD",
+      "Battery": "12 hours"
+    },
+    "tags": [
+      "laptop",
+      "chromebook",
+      "budget",
+      "student"
+    ],
+    "image": "/static/img/P050.png"
+  },
+  {
+    "id": "P051",
+    "name": "BassBuds Pro ANC",
+    "brand": "Boomtone",
+    "category": "Audio",
+    "price": 4999,
+    "mrp": 5999,
+    "rating": 4.4,
+    "reviews": 2780,
+    "stock": 40,
+    "description": "Earbuds with active noise cancelling, clear calls and 30 hours of total battery.",
+    "specs": {
+      "Battery": "30h with case",
+      "ANC": "Yes",
+      "Bluetooth": "5.3",
+      "Water": "IPX4"
+    },
+    "tags": [
+      "earbuds",
+      "noise cancelling",
+      "wireless",
+      "calls"
+    ],
+    "image": "/static/img/P051.png"
+  },
+  {
+    "id": "P052",
+    "name": "Soundora Neckband Sport",
+    "brand": "Soundora",
+    "category": "Audio",
+    "price": 1499,
+    "mrp": 1999,
+    "rating": 4.1,
+    "reviews": 4310,
+    "stock": 70,
+    "description": "A sweat-proof neckband that stays put on runs, with 24 hours of playtime.",
+    "specs": {
+      "Battery": "24h",
+      "Bluetooth": "5.2",
+      "Water": "IPX5",
+      "Charging": "Type-C"
+    },
+    "tags": [
+      "neckband",
+      "sports",
+      "wireless",
+      "running"
+    ],
+    "image": "/static/img/P052.png"
+  },
+  {
+    "id": "P053",
+    "name": "StudioMax Lite On-Ear",
+    "brand": "Boomtone",
+    "category": "Audio",
+    "price": 2999,
+    "mrp": 3499,
+    "rating": 4.2,
+    "reviews": 1360,
+    "stock": 28,
+    "description": "Light on-ear wireless headphones with warm sound and soft cushions for long listening.",
+    "specs": {
+      "Battery": "40h",
+      "Bluetooth": "5.3",
+      "Driver": "40mm",
+      "Foldable": "Yes"
+    },
+    "tags": [
+      "headphones",
+      "wireless",
+      "music",
+      "lightweight"
+    ],
+    "image": "/static/img/P053.png"
+  },
+  {
+    "id": "P054",
+    "name": "PartyBlast Mini Speaker",
+    "brand": "Soundora",
+    "category": "Audio",
+    "price": 1799,
+    "mrp": 2299,
+    "rating": 4.3,
+    "reviews": 3920,
+    "stock": 55,
+    "description": "A pocket speaker with loud, punchy sound for the beach, balcony or bike ride.",
+    "specs": {
+      "Power": "10W",
+      "Battery": "12h",
+      "Water": "IP67",
+      "Bluetooth": "5.3"
+    },
+    "tags": [
+      "speaker",
+      "portable",
+      "waterproof",
+      "outdoor"
+    ],
+    "image": "/static/img/P054.png"
+  },
+  {
+    "id": "P055",
+    "name": "Soundora Soundbar 2.1",
+    "brand": "Soundora",
+    "category": "Audio",
+    "price": 8999,
+    "mrp": 11999,
+    "rating": 4.4,
+    "reviews": 1670,
+    "stock": 14,
+    "description": "A slim soundbar with a wireless subwoofer that makes TV dialogue and movies richer.",
+    "specs": {
+      "Power": "120W",
+      "Channels": "2.1",
+      "Inputs": "HDMI ARC, Optical, Bluetooth",
+      "Subwoofer": "Wireless"
+    },
+    "tags": [
+      "soundbar",
+      "tv",
+      "home theatre",
+      "speaker"
+    ],
+    "image": "/static/img/P055.png"
+  },
+  {
+    "id": "P056",
+    "name": "FitPulse Band 8",
+    "brand": "Fitora",
+    "category": "Wearables",
+    "price": 1999,
+    "mrp": 2499,
+    "rating": 4.2,
+    "reviews": 5230,
+    "stock": 80,
+    "description": "A light fitness band with heart-rate, sleep tracking and a 14-day battery.",
+    "specs": {
+      "Battery": "14 days",
+      "Display": "1.47 inch AMOLED",
+      "Water": "5ATM",
+      "Sensors": "Heart rate, SpO2"
+    },
+    "tags": [
+      "fitness band",
+      "sleep",
+      "battery",
+      "budget"
+    ],
+    "image": "/static/img/P056.png"
+  },
+  {
+    "id": "P057",
+    "name": "Chronex Classic",
+    "brand": "Chronex",
+    "category": "Wearables",
+    "price": 12999,
+    "mrp": 14999,
+    "rating": 4.3,
+    "reviews": 980,
+    "stock": 18,
+    "description": "A smartwatch with a classic round dial, steel body and calling from your wrist.",
+    "specs": {
+      "Display": "1.4 inch AMOLED",
+      "Battery": "7 days",
+      "Calling": "Bluetooth",
+      "Body": "Stainless steel"
+    },
+    "tags": [
+      "smartwatch",
+      "calling",
+      "formal",
+      "round"
+    ],
+    "image": "/static/img/P057.png"
+  },
+  {
+    "id": "P058",
+    "name": "FitPulse Run GPS",
+    "brand": "Fitora",
+    "category": "Wearables",
+    "price": 8499,
+    "mrp": 9999,
+    "rating": 4.5,
+    "reviews": 1540,
+    "stock": 22,
+    "description": "A running watch with built-in GPS, pace alerts and recovery advice for training.",
+    "specs": {
+      "GPS": "Built-in",
+      "Battery": "12 days",
+      "Water": "10ATM",
+      "Sensors": "Heart rate, SpO2"
+    },
+    "tags": [
+      "running",
+      "gps",
+      "sports",
+      "watch"
+    ],
+    "image": "/static/img/P058.png"
+  },
+  {
+    "id": "P059",
+    "name": "Chronex Kids Safe",
+    "brand": "Chronex",
+    "category": "Wearables",
+    "price": 2799,
+    "mrp": 3299,
+    "rating": 4.0,
+    "reviews": 870,
+    "stock": 35,
+    "description": "A kids' watch with GPS tracking, a call-only contact list and a parent app.",
+    "specs": {
+      "GPS": "Yes",
+      "Calling": "4G",
+      "Battery": "3 days",
+      "Water": "IP67"
+    },
+    "tags": [
+      "kids",
+      "gps",
+      "safety",
+      "watch"
+    ],
+    "image": "/static/img/P059.png"
+  },
+  {
+    "id": "P060",
+    "name": "Fitora Sleep Band",
+    "brand": "Fitora",
+    "category": "Wearables",
+    "price": 3999,
+    "mrp": 4499,
+    "rating": 4.1,
+    "reviews": 410,
+    "stock": 26,
+    "description": "A soft sleep band that tracks your rest and gives a morning score, no screen to disturb you.",
+    "specs": {
+      "Battery": "10 days",
+      "Tracking": "Sleep, HRV",
+      "Sensors": "Heart rate",
+      "Weight": "22g"
+    },
+    "tags": [
+      "sleep",
+      "tracker",
+      "wellness",
+      "wearable"
+    ],
+    "image": "/static/img/P060.png"
+  },
+  {
+    "id": "P061",
+    "name": "AeroRun Lite Sneakers",
+    "brand": "Striderra",
+    "category": "Footwear",
+    "price": 2199,
+    "mrp": 2799,
+    "rating": 4.2,
+    "reviews": 3150,
+    "stock": 45,
+    "description": "Light, breathable sneakers for daily walks and the gym, in a clean everyday look.",
+    "specs": {
+      "Upper": "Knit mesh",
+      "Sole": "EVA",
+      "Weight": "260g",
+      "Use": "Walking, gym"
+    },
+    "tags": [
+      "sneakers",
+      "men",
+      "walking",
+      "lightweight"
+    ],
+    "image": "/static/img/P061.png"
+  },
+  {
+    "id": "P062",
+    "name": "Urbanstep Canvas Low",
+    "brand": "Urbanstep",
+    "category": "Footwear",
+    "price": 1299,
+    "mrp": 1599,
+    "rating": 4.0,
+    "reviews": 2890,
+    "stock": 60,
+    "description": "Classic low-top canvas shoes that go with jeans, shorts and everything in between.",
+    "specs": {
+      "Upper": "Canvas",
+      "Sole": "Rubber",
+      "Closure": "Lace-up",
+      "Use": "Casual"
+    },
+    "tags": [
+      "canvas",
+      "casual",
+      "unisex",
+      "sneakers"
+    ],
+    "image": "/static/img/P062.png"
+  },
+  {
+    "id": "P063",
+    "name": "Striderra Trek Boots",
+    "brand": "Striderra",
+    "category": "Footwear",
+    "price": 4299,
+    "mrp": 4999,
+    "rating": 4.4,
+    "reviews": 780,
+    "stock": 15,
+    "description": "Grippy waterproof hiking boots with ankle support for trails and rainy days.",
+    "specs": {
+      "Upper": "Synthetic leather",
+      "Sole": "Lug rubber",
+      "Water": "Resistant",
+      "Use": "Hiking"
+    },
+    "tags": [
+      "boots",
+      "hiking",
+      "outdoor",
+      "waterproof"
+    ],
+    "image": "/static/img/P063.png"
+  },
+  {
+    "id": "P064",
+    "name": "Urbanstep Formal Loafers",
+    "brand": "Urbanstep",
+    "category": "Footwear",
+    "price": 2599,
+    "mrp": 2999,
+    "rating": 4.1,
+    "reviews": 1120,
+    "stock": 24,
+    "description": "Slip-on formal loafers with a padded insole, easy to wear all day at the office.",
+    "specs": {
+      "Upper": "Faux leather",
+      "Sole": "TPR",
+      "Closure": "Slip-on",
+      "Use": "Formal"
+    },
+    "tags": [
+      "loafers",
+      "formal",
+      "office",
+      "men"
+    ],
+    "image": "/static/img/P064.png"
+  },
+  {
+    "id": "P065",
+    "name": "Striderra Kids Runner",
+    "brand": "Striderra",
+    "category": "Footwear",
+    "price": 1499,
+    "mrp": 1899,
+    "rating": 4.3,
+    "reviews": 1650,
+    "stock": 38,
+    "description": "Bouncy, easy-to-fasten shoes for school and play, made for growing feet.",
+    "specs": {
+      "Upper": "Mesh",
+      "Closure": "Velcro",
+      "Sole": "Anti-skid",
+      "Age": "5-10 years"
+    },
+    "tags": [
+      "kids",
+      "school",
+      "sports",
+      "shoes"
+    ],
+    "image": "/static/img/P065.png"
+  },
+  {
+    "id": "P066",
+    "name": "Formal Cotton Shirt",
+    "brand": "Threadly",
+    "category": "Clothing",
+    "price": 1199,
+    "mrp": 1499,
+    "rating": 4.1,
+    "reviews": 2140,
+    "stock": 50,
+    "description": "A crisp wrinkle-resistant cotton shirt for office days and interviews.",
+    "specs": {
+      "Fabric": "Cotton",
+      "Fit": "Regular",
+      "Sleeve": "Full",
+      "Care": "Machine wash"
+    },
+    "tags": [
+      "shirt",
+      "formal",
+      "office",
+      "men"
+    ],
+    "image": "/static/img/P066.png"
+  },
+  {
+    "id": "P067",
+    "name": "Women's Printed Kurti",
+    "brand": "Threadly",
+    "category": "Clothing",
+    "price": 999,
+    "mrp": 1299,
+    "rating": 4.2,
+    "reviews": 2760,
+    "stock": 48,
+    "description": "A soft, printed kurti that pairs with leggings or jeans, light for hot days.",
+    "specs": {
+      "Fabric": "Rayon",
+      "Fit": "Straight",
+      "Sleeve": "3/4",
+      "Care": "Machine wash"
+    },
+    "tags": [
+      "kurti",
+      "women",
+      "ethnic",
+      "casual"
+    ],
+    "image": "/static/img/P067.png"
+  },
+  {
+    "id": "P068",
+    "name": "Hooded Fleece Sweatshirt",
+    "brand": "Threadly",
+    "category": "Clothing",
+    "price": 1799,
+    "mrp": 2299,
+    "rating": 4.4,
+    "reviews": 1890,
+    "stock": 36,
+    "description": "A warm fleece hoodie for cool evenings, with a roomy pocket and soft inner lining.",
+    "specs": {
+      "Fabric": "Cotton fleece",
+      "Fit": "Regular",
+      "Hood": "Yes",
+      "Care": "Machine wash"
+    },
+    "tags": [
+      "hoodie",
+      "winter",
+      "casual",
+      "unisex"
+    ],
+    "image": "/static/img/P068.png"
+  },
+  {
+    "id": "P069",
+    "name": "Chino Trousers",
+    "brand": "Threadly",
+    "category": "Clothing",
+    "price": 1499,
+    "mrp": 1899,
+    "rating": 4.2,
+    "reviews": 1330,
+    "stock": 42,
+    "description": "Smart-casual chinos with a bit of stretch, sit well for work and weekends.",
+    "specs": {
+      "Fabric": "Cotton stretch",
+      "Fit": "Slim",
+      "Rise": "Mid",
+      "Care": "Machine wash"
+    },
+    "tags": [
+      "trousers",
+      "chinos",
+      "office",
+      "men"
+    ],
+    "image": "/static/img/P069.png"
+  },
+  {
+    "id": "P070",
+    "name": "Women's Yoga Leggings",
+    "brand": "Threadly",
+    "category": "Clothing",
+    "price": 799,
+    "mrp": 999,
+    "rating": 4.3,
+    "reviews": 3410,
+    "stock": 64,
+    "description": "Stretchy, squat-proof leggings for yoga and workouts that stay put.",
+    "specs": {
+      "Fabric": "Nylon spandex",
+      "Fit": "High waist",
+      "Use": "Yoga, gym",
+      "Care": "Machine wash"
+    },
+    "tags": [
+      "leggings",
+      "women",
+      "yoga",
+      "gym"
+    ],
+    "image": "/static/img/P070.png"
+  },
+  {
+    "id": "P071",
+    "name": "Homeva Induction Cooktop",
+    "brand": "Homeva",
+    "category": "Kitchen",
+    "price": 2499,
+    "mrp": 2999,
+    "rating": 4.2,
+    "reviews": 2980,
+    "stock": 30,
+    "description": "A 2000W induction cooktop with preset menus, safe and quick for everyday cooking.",
+    "specs": {
+      "Power": "2000W",
+      "Presets": "8",
+      "Control": "Touch",
+      "Safety": "Auto shut-off"
+    },
+    "tags": [
+      "induction",
+      "cooktop",
+      "cooking"
+    ],
+    "image": "/static/img/P071.png"
+  },
+  {
+    "id": "P072",
+    "name": "Homeva Pressure Cooker 5L",
+    "brand": "Homeva",
+    "category": "Kitchen",
+    "price": 1799,
+    "mrp": 2199,
+    "rating": 4.5,
+    "reviews": 4120,
+    "stock": 40,
+    "description": "A hard-anodised 5L cooker for dal, rice and curries, with a safe locking lid.",
+    "specs": {
+      "Capacity": "5L",
+      "Material": "Hard anodised",
+      "Induction": "Compatible",
+      "Warranty": "5 years"
+    },
+    "tags": [
+      "pressure cooker",
+      "cooking",
+      "family"
+    ],
+    "image": "/static/img/P072.png"
+  },
+  {
+    "id": "P073",
+    "name": "Homeva Coffee Maker",
+    "brand": "Homeva",
+    "category": "Kitchen",
+    "price": 3499,
+    "mrp": 3999,
+    "rating": 4.1,
+    "reviews": 1180,
+    "stock": 18,
+    "description": "A drip coffee maker that brews up to 6 cups with a keep-warm plate, for the morning rush.",
+    "specs": {
+      "Capacity": "6 cups",
+      "Power": "800W",
+      "Filter": "Reusable",
+      "Warm": "Keep-warm plate"
+    },
+    "tags": [
+      "coffee",
+      "maker",
+      "breakfast"
+    ],
+    "image": "/static/img/P073.png"
+  },
+  {
+    "id": "P074",
+    "name": "Homeva Hand Blender",
+    "brand": "Homeva",
+    "category": "Kitchen",
+    "price": 1299,
+    "mrp": 1599,
+    "rating": 4.2,
+    "reviews": 2250,
+    "stock": 34,
+    "description": "A compact stick blender for soups, shakes and sauces, easy to clean.",
+    "specs": {
+      "Power": "300W",
+      "Speeds": "2",
+      "Blade": "Stainless steel",
+      "Attachments": "Whisk"
+    },
+    "tags": [
+      "blender",
+      "soup",
+      "shakes",
+      "compact"
+    ],
+    "image": "/static/img/P074.png"
+  },
+  {
+    "id": "P075",
+    "name": "Homeva Insulated Bottle 1L",
+    "brand": "Homeva",
+    "category": "Kitchen",
+    "price": 899,
+    "mrp": 1199,
+    "rating": 4.4,
+    "reviews": 3790,
+    "stock": 75,
+    "description": "A steel bottle that keeps drinks cold 24 hours or hot 12, leak-proof for the bag.",
+    "specs": {
+      "Capacity": "1L",
+      "Material": "Stainless steel",
+      "Cold": "24h",
+      "Hot": "12h"
+    },
+    "tags": [
+      "bottle",
+      "insulated",
+      "office",
+      "travel"
+    ],
+    "image": "/static/img/P075.png"
+  },
+  {
+    "id": "P076",
+    "name": "Aerio Ceiling Fan 1200mm",
+    "brand": "Aerio",
+    "category": "Home Appliances",
+    "price": 2899,
+    "mrp": 3499,
+    "rating": 4.3,
+    "reviews": 2640,
+    "stock": 40,
+    "description": "A quiet, energy-saving BLDC ceiling fan that cuts your power bill and comes with a remote.",
+    "specs": {
+      "Sweep": "1200mm",
+      "Type": "BLDC",
+      "Power": "28W",
+      "Remote": "Yes"
+    },
+    "tags": [
+      "fan",
+      "ceiling",
+      "energy saving",
+      "bldc"
+    ],
+    "image": "/static/img/P076.png"
+  },
+  {
+    "id": "P077",
+    "name": "Aerio Steam Iron",
+    "brand": "Aerio",
+    "category": "Home Appliances",
+    "price": 1599,
+    "mrp": 1999,
+    "rating": 4.2,
+    "reviews": 2090,
+    "stock": 32,
+    "description": "A steam iron with a non-stick soleplate that removes creases fast and heats quickly.",
+    "specs": {
+      "Power": "1800W",
+      "Soleplate": "Non-stick",
+      "Steam": "Burst",
+      "Tank": "300ml"
+    },
+    "tags": [
+      "iron",
+      "steam",
+      "clothes"
+    ],
+    "image": "/static/img/P077.png"
+  },
+  {
+    "id": "P078",
+    "name": "Aerio 5-Star Refrigerator 253L",
+    "brand": "Aerio",
+    "category": "Home Appliances",
+    "price": 26990,
+    "mrp": 29990,
+    "rating": 4.4,
+    "reviews": 1760,
+    "stock": 10,
+    "description": "A double-door frost-free fridge with inverter cooling, roomy for a family of four.",
+    "specs": {
+      "Capacity": "253L",
+      "Doors": "2",
+      "Rating": "3 star",
+      "Type": "Frost free"
+    },
+    "tags": [
+      "refrigerator",
+      "fridge",
+      "double door",
+      "family"
+    ],
+    "image": "/static/img/P078.png"
+  },
+  {
+    "id": "P079",
+    "name": "Aerio Water Heater 15L",
+    "brand": "Aerio",
+    "category": "Home Appliances",
+    "price": 5999,
+    "mrp": 6999,
+    "rating": 4.3,
+    "reviews": 1450,
+    "stock": 22,
+    "description": "A 15L storage geyser with auto cut-off and a rust-proof tank for the bathroom.",
+    "specs": {
+      "Capacity": "15L",
+      "Power": "2000W",
+      "Tank": "Rust proof",
+      "Safety": "Auto cut-off"
+    },
+    "tags": [
+      "geyser",
+      "water heater",
+      "bathroom"
+    ],
+    "image": "/static/img/P079.png"
+  },
+  {
+    "id": "P080",
+    "name": "Aerio Smart Air Cooler 50L",
+    "brand": "Aerio",
+    "category": "Home Appliances",
+    "price": 8499,
+    "mrp": 9499,
+    "rating": 4.1,
+    "reviews": 980,
+    "stock": 17,
+    "description": "A large air cooler with honeycomb pads and a remote, cools a big room cheaply.",
+    "specs": {
+      "Capacity": "50L",
+      "Airflow": "Large room",
+      "Remote": "Yes",
+      "Ice chamber": "Yes"
+    },
+    "tags": [
+      "cooler",
+      "summer",
+      "remote",
+      "room"
+    ],
+    "image": "/static/img/P080.png"
+  }
+]

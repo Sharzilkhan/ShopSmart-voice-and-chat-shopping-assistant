@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout · ShopSmart</title>
+<style>
+  :root {
+    --pine: #0e3b36; --pine-2: #17524b; --pine-3: #236a61; --mint: #c9f0e3; --mint-2: #8fd9c3;
+    --leaf: #0f9d78; --leaf-d: #0b7d5f; --leaf-soft: #e1f5ee;
+    --ink: #11201e; --ink-2: #455653; --mute: #6c7d79;
+    --bg: #f5f8f7; --paper: #ffffff; --line: #dce5e2;
+    --sun: #f4b43c; --sun-ink: #3a2a00; --red: #cf4430; --amber-bg: #fff3d6; --amber: #7a5400;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --r: 14px; --lift: 0 12px 28px -14px rgba(14,59,54,.35);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e8f2ef; --ink-2: #aebfbb; --mute: #7f918d;
+      --bg: #0b1211; --paper: #121c1a; --line: #223330;
+      --leaf: #2cc29b; --leaf-d: #52d6b2; --leaf-soft: #143229;
+      --red: #ff8a76; --amber-bg: #3a2d0c; --amber: #f2cf7a; --lift: 0 12px 28px -14px rgba(0,0,0,.7);
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+  .bar { background: var(--pine); color: #fff; display: flex; align-items: center; gap: 18px; padding: 12px clamp(14px, 4vw, 40px); flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 700 22px/1 var(--serif); letter-spacing: -.02em; }
+  .mark { width: 34px; height: 34px; border-radius: 10px; background: var(--leaf); display: grid; place-items: center; font-size: 18px; }
+  .steps { display: flex; gap: 6px; list-style: none; margin: 0 0 0 auto; padding: 0; font-size: 14px; font-weight: 600; }
+  .steps li { display: flex; align-items: center; gap: 8px; color: var(--mint-2); padding: 4px 10px 4px 4px; border-radius: 999px; }
+  .steps li b { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--pine-3); font-size: 13px; }
+  .steps li.on { color: #fff; background: var(--pine-2); }
+  .steps li.on b { background: var(--sun); border-color: var(--sun); color: var(--sun-ink); }
+  .steps li.done b { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+  @media (max-width: 560px) { .steps li span { display: none; } .steps li.on span { display: inline; } }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 28px clamp(14px, 4vw, 40px) 60px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } .sum { order: -1; } }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(18px, 3vw, 28px); box-shadow: var(--lift); }
+  h1 { margin: 0 0 4px; font: 700 clamp(26px, 4vw, 32px)/1.1 var(--serif); letter-spacing: -.02em; }
+  .lead { margin: 0 0 20px; color: var(--ink-2); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .grid .full { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  label.f { display: block; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .f input, .f textarea { display: block; width: 100%; margin-top: 5px; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 11px; background: var(--bg); color: var(--ink); font-weight: 400; }
+  .f textarea { min-height: 84px; resize: vertical; }
+  .f input:focus, .f textarea:focus { border-color: var(--leaf); outline: none; background: var(--paper); }
+  .f.bad input, .f.bad textarea { border-color: var(--red); }
+  .err { display: block; min-height: 0; color: var(--red); font-size: 13px; font-weight: 600; margin-top: 4px; }
+  .pre { display: flex; align-items: stretch; margin-top: 5px; }
+  .pre span { display: grid; place-items: center; padding: 0 12px; border: 1.5px solid var(--line); border-right: 0; border-radius: 11px 0 0 11px; background: var(--leaf-soft); color: var(--leaf-d); font-weight: 700; }
+  .pre input { margin-top: 0; border-radius: 0 11px 11px 0; }
+
+  .btn { border: 0; border-radius: 12px; padding: 13px 22px; font-weight: 700; font-size: 16px; background: var(--leaf); color: #fff; transition: background .15s; }
+  .btn:hover { background: var(--leaf-d); }
+  .btn:disabled { opacity: .6; cursor: progress; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+  .btn.ghost:hover { border-color: var(--leaf); background: var(--leaf-soft); }
+  .actions { display: flex; gap: 12px; align-items: center; margin-top: 22px; flex-wrap: wrap; }
+  .formerr { margin-top: 14px; padding: 11px 14px; border-radius: 11px; background: rgba(207,68,48,.1); color: var(--red); font-weight: 600; }
+
+  .opt { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; padding: 15px 16px; border: 1.5px solid var(--line); border-radius: 13px; margin-bottom: 12px; cursor: pointer; background: var(--bg); }
+  .opt:hover { border-color: var(--mint-2); }
+  .opt:has(input:checked) { border-color: var(--leaf); background: var(--leaf-soft); }
+  .opt:has(input:disabled) { opacity: .55; cursor: not-allowed; }
+  .opt input { width: 20px; height: 20px; accent-color: var(--leaf); grid-row: 1 / 3; }
+  .opt b { font-size: 16.5px; } .opt small { color: var(--ink-2); font-size: 14px; grid-column: 2; }
+  .upi { border: 1.5px dashed var(--mint-2); border-radius: 13px; padding: 18px; margin: 4px 0 8px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 560px) { .upi { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+  .qrbox { background: #fff; padding: 10px; border-radius: 12px; width: 200px; height: 200px; border: 1px solid var(--line); }
+  .qrbox img { width: 100%; height: 100%; display: block; }
+  .upi h3 { margin: 0 0 4px; font-size: 17px; }
+  .upi p { margin: 4px 0; color: var(--ink-2); font-size: 14.5px; }
+  .upi code { background: var(--leaf-soft); color: var(--leaf-d); padding: 2px 8px; border-radius: 7px; font-weight: 700; }
+  .upi .f { margin-top: 12px; text-align: left; }
+  .linkbtn { display: inline-block; margin-top: 8px; color: var(--leaf-d); font-weight: 700; }
+
+  .sum h2 { margin: 0 0 12px; font: 700 21px/1 var(--serif); }
+  .sline { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  .sline small { display: block; color: var(--mute); }
+  .srow { display: flex; justify-content: space-between; padding-top: 10px; color: var(--ink-2); }
+  .srow.t { color: var(--ink); align-items: baseline; } .srow.t b { font: 700 26px/1 var(--serif); }
+  .sum .back { display: inline-block; margin-top: 14px; color: var(--mute); font-size: 14px; }
+
+  .okmark { width: 64px; height: 64px; border-radius: 50%; background: var(--leaf); color: #fff; display: grid; place-items: center; font-size: 34px; margin-bottom: 12px; }
+  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 13.5px; background: var(--amber-bg); color: var(--amber); }
+  .badge.paid { background: var(--leaf-soft); color: var(--leaf-d); }
+  .mail { margin: 16px 0; padding: 12px 14px; border-radius: 11px; background: var(--leaf-soft); color: var(--ink); }
+  .mail.warn { background: var(--amber-bg); color: var(--amber); }
+  iframe.slip { width: 100%; border: 1px solid var(--line); border-radius: 12px; height: 560px; background: #fff; }
+  .empty { text-align: center; padding: 50px 10px; } .empty .mark { margin: 0 auto 14px; width: 64px; height: 64px; font-size: 30px; background: var(--leaf-soft); }
+  #toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; background: var(--pine); color: #fff; padding: 10px 18px; border-radius: 999px; transition: .25s; max-width: 90vw; font-size: 14px; font-weight: 600; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><span class="mark">🛍️</span>ShopSmart</a>
+  <ol class="steps" aria-label="Checkout steps">
+    <li data-step="1"><b>1</b><span>Address</span></li>
+    <li data-step="2"><b>2</b><span>Payment</span></li>
+    <li data-step="3"><b>3</b><span>Confirmed</span></li>
+  </ol>
+</header>
+
+<main class="wrap">
+  <div>
+    <!-- STEP 1: address -->
+    <section class="card" id="sAddress" hidden>
+      <h1>Delivery details</h1>
+      <p class="lead">Where should we send your order?</p>
+      <form id="addrForm" novalidate autocomplete="on">
+        <div class="grid">
+          <label class="f full" data-f="name">Full name
+            <input name="name" autocomplete="name" maxlength="80" required><span class="err"></span></label>
+          <label class="f" data-f="email">Email
+            <input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required><span class="err"></span></label>
+          <label class="f" data-f="mobile">Mobile number
+            <div class="pre"><span>+91</span><input name="mobile" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="14" required></div><span class="err"></span></label>
+          <label class="f full" data-f="address">Address
+            <textarea name="address" autocomplete="street-address" maxlength="250" placeholder="House / flat no., street, area, landmark" required></textarea><span class="err"></span></label>
+          <label class="f" data-f="city">City
+            <input name="city" autocomplete="address-level2" maxlength="60" required><span class="err"></span></label>
+          <label class="f" data-f="state">State
+            <input name="state" autocomplete="address-level1" maxlength="60" list="states" required><span class="err"></span></label>
+          <label class="f" data-f="pincode">PIN code
+            <input name="pincode" autocomplete="postal-code" inputmode="numeric" maxlength="6" required><span class="err"></span></label>
+        </div>
+        <datalist id="states"></datalist>
+        <div class="formerr" id="addrError" role="alert" hidden></div>
+        <div class="actions">
+          <button class="btn" type="submit" id="addrBtn">Continue to payment</button>
+          <a href="/" class="linkbtn">← Back to shop</a>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEP 2: payment -->
+    <section class="card" id="sPay" hidden>
+      <h1>Payment</h1>
+      <p class="lead">Choose how you'd like to pay.</p>
+      <label class="opt"><input type="radio" name="method" value="COD" checked>
+        <b>Cash on delivery</b><small>Pay <span class="js-total"></span> in cash when your order arrives.</small></label>
+      <label class="opt" id="optUpi"><input type="radio" name="method" value="UPI">
+        <b>Pay with UPI QR code</b><small id="upiHint">Scan with Google Pay, PhonePe, Paytm or any UPI app.</small></label>
+      <div class="upi" id="upiBox" hidden>
+        <div class="qrbox"><img id="qr" alt="UPI payment QR code" width="180" height="180"></div>
+        <div>
+          <h3>Scan and pay <span class="js-total"></span></h3>
+          <p>Or pay to UPI ID <code id="upiId"></code> (amount is filled in automatically when you scan).</p>
+          <a class="linkbtn" id="upiApp" hidden>Open my UPI app</a>
+          <label class="f" data-f="utr">After paying, enter the 12-digit UPI reference number (UTR)
+            <input id="utr" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="e.g. 412345678901"><span class="err"></span></label>
+          <p style="font-size:13px;color:var(--mute)">You'll find it in your UPI app under the payment details. The store checks it against its bank statement.</p>
+        </div>
+      </div>
+      <div class="formerr" id="payError" role="alert" hidden></div>
+      <div class="actions">
+        <button class="btn" type="button" id="confirmBtn">Place order</button>
+        <button class="btn ghost" type="button" id="backBtn">← Edit address</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: confirmed -->
+    <section class="card" id="sDone" hidden>
+      <div class="okmark" aria-hidden="true">✓</div>
+      <h1>Order confirmed</h1>
+      <p class="lead">Order number <b id="doneId"></b></p>
+      <span class="badge" id="doneBadge"></span>
+      <p id="donePay" style="margin:10px 0 0;color:var(--ink-2)"></p>
+      <div class="mail" id="doneMail"></div>
+      <iframe class="slip" id="slipFrame" title="Order slip"></iframe>
+      <div class="actions">
+        <button class="btn" type="button" id="printBtn">Print / Save slip as PDF</button>
+        <a class="btn ghost" href="/" id="againBtn" style="text-decoration:none">Continue shopping</a>
+      </div>
+    </section>
+
+    <section class="card empty" id="sEmpty" hidden>
+      <div class="mark">🛒</div><h1>Your cart is empty</h1>
+      <p class="lead">Add something first, then come back to check out.</p>
+      <a class="btn" href="/" style="text-decoration:none;display:inline-block">Back to shop</a>
+    </section>
+  </div>
+
+  <aside class="card sum" id="summary" aria-label="Order summary" hidden>
+    <h2>Order summary</h2>
+    <div id="sumLines"></div>
+    <div class="srow"><span>Subtotal</span><span id="sumSub"></span></div>
+    <div class="srow"><span>Delivery</span><span id="sumFee"></span></div>
+    <div class="srow t"><span>Total</span><b id="sumTotal"></b></div>
+    <a class="back" href="/">Change items in cart</a>
+  </aside>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); kids.flat().forEach(k => n.append(k)); return n; };
+const KEY = "shop.checkout";
+const S = { cfg: null, cart: null, order: null, token: "", method: "COD", busy: false };
+const STATES = ["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Delhi","Jammu and Kashmir","Ladakh","Chandigarh","Puducherry"];
+const store = {
+  get() { try { return JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch { return null; } },
+  set(v) { try { sessionStorage.setItem(KEY, JSON.stringify(v)); } catch {} },
+  clear() { try { sessionStorage.removeItem(KEY); } catch {} },
+};
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, opts);
+  let data = null; try { data = await r.json(); } catch {}
+  if (!r.ok) {
+    const d = data && data.detail;
+    const err = new Error((d && d.message) || (typeof d === "string" ? d : r.statusText) || "Request failed");
+    err.fields = (d && d.fields) || null; err.status = r.status; throw err;
+  }
+  return data;
+}
+const post = (p, b) => api(p, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) });
+let toastTimer;
+function toast(t) { const n = $("#toast"); n.textContent = t; n.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => n.classList.remove("show"), 3000); }
+
+/* ---------- steps ---------- */
+const STEP_OF = { sAddress: 1, sPay: 2, sDone: 3 };
+function show(id) {
+  ["sAddress", "sPay", "sDone", "sEmpty"].forEach(s => { $("#" + s).hidden = s !== id; });
+  const n = STEP_OF[id] || 0;
+  $$(".steps li").forEach(li => { const k = +li.dataset.step; li.classList.toggle("on", k === n); li.classList.toggle("done", k < n); });
+  $("#summary").hidden = !(id === "sAddress" || id === "sPay");
+  window.scrollTo({ top: 0 });
+  const first = $("input, textarea, button.btn", $("#" + id)); if (first && id === "sAddress") first.focus({ preventScroll: true });
+}
+
+/* ---------- summary ---------- */
+function renderSummary() {
+  const src = S.order && S.order.status === "DRAFT" && $("#sPay").hidden === false ? S.order : null;
+  const box = $("#sumLines"); box.replaceChildren();
+  const fee = S.cfg.delivery_fee || 0;
+  if (src) {
+    src.items.forEach(i => box.append(line(i.name, i.brand, i.quantity, i.subtotal_text)));
+    $("#sumSub").textContent = src.subtotal_text; $("#sumFee").textContent = src.delivery_fee ? src.delivery_fee_text : "Free"; $("#sumTotal").textContent = src.total_text;
+    return;
+  }
+  const c = S.cart;
+  c.items.forEach(i => box.append(line(i.name, i.brand, i.quantity, i.subtotal_text)));
+  $("#sumSub").textContent = c.total_text; $("#sumFee").textContent = fee ? S.cfg.delivery_fee_text : "Free";
+  $("#sumTotal").textContent = fmt(c.total + fee);
+}
+function line(name, brand, qty, sub) {
+  return el("div", { className: "sline" }, el("div", {}, name, el("small", { textContent: `${brand} · Qty ${qty}` })), el("b", { textContent: sub }));
+}
+function fmt(n) {   // Indian digit grouping, same as the server: 124999 -> "Rs 1,24,999"
+  const s = String(Math.round(n)); if (s.length <= 3) return "Rs " + s;
+  return "Rs " + s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + s.slice(-3);
+}
+
+/* ---------- step 1: address ---------- */
+const form = $("#addrForm");
+function values() { return Object.fromEntries(new FormData(form).entries()); }
+function clientValidate(v) {
+  const e = {}, mob = v.mobile.replace(/[\s\-()]/g, "");
+  const digits = mob.replace(/\D/g, "").length > 10 ? mob.replace(/^(\+?91|0)/, "") : mob;
+  if (v.name.trim().length < 2) e.name = "Please enter your full name.";
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v.email.trim())) e.email = "Please enter a valid email address.";
+  if (!/^[6-9]\d{9}$/.test(digits)) e.mobile = "Enter a 10-digit Indian mobile number.";
+  if (v.address.trim().length < 5) e.address = "Please enter your full address (house, street, area).";
+  if (v.city.trim().length < 2) e.city = "Please enter your city.";
+  if (v.state.trim().length < 2) e.state = "Please enter your state.";
+  if (!/^[1-9]\d{5}$/.test(v.pincode.trim())) e.pincode = "Enter a 6-digit PIN code.";
+  return e;
+}
+function showErrors(errs) {
+  let firstBad = null;
+  $$("label.f[data-f]").forEach(l => {
+    const m = errs[l.dataset.f]; l.classList.toggle("bad", !!m);
+    $(".err", l).textContent = m || "";
+    if (m && !firstBad) firstBad = $("input, textarea", l);
+  });
+  if (firstBad) firstBad.focus();
+}
+const clearErrors = () => { showErrors({}); $("#addrError").hidden = true; $("#payError").hidden = true; };
+$$("input, textarea", form).forEach(i => i.addEventListener("input", () => { const l = i.closest("label.f"); if (l) { l.classList.remove("bad"); $(".err", l).textContent = ""; } }));
+form.elements.mobile.addEventListener("input", e => { e.target.value = e.target.value.replace(/[^\d+\s\-()]/g, ""); });
+form.elements.pincode.addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, ""); });
+
+form.addEventListener("submit", async e => {
+  e.preventDefault(); if (S.busy) return; clearErrors();
+  const v = values(), errs = clientValidate(v);
+  if (Object.keys(errs).length) { showErrors(errs); return; }
+  busy(true, "#addrBtn", "Saving…");
+  try {
+    const r = await post("/checkout/address", { ...v, order_id: (S.order && S.order.id) || "", token: S.token });
+    S.order = r.order; S.token = r.token; store.set({ id: r.order_id, token: r.token });
+    goPay();
+  } catch (err) {
+    if (err.fields && Object.keys(err.fields).length) showErrors(err.fields);
+    const b = $("#addrError"); b.textContent = err.message; b.hidden = false;
+    if (err.status === 400 && /cart is empty/i.test(err.message)) setTimeout(() => location.reload(), 1200);
+  } finally { busy(false, "#addrBtn", "Continue to payment"); }
+});
+function busy(b, sel, label) { S.busy = b; const n = $(sel); n.disabled = b; n.textContent = label; }
+function prefill(c) {
+  if (!c) return;
+  Object.entries({ name: c.name, email: c.email, mobile: (c.mobile || "").replace(/^\+91\s*/, ""), address: c.address, city: c.city, state: c.state, pincode: c.pincode })
+    .forEach(([k, v]) => { form.elements[k].value = v || ""; });
+}
+
+/* ---------- step 2: payment ---------- */
+function goPay() {
+  show("sPay"); $("#payError").hidden = true;
+  $$(".js-total").forEach(n => { n.textContent = S.order.total_text; });
+  const upiOk = S.cfg.upi_enabled;
+  $("#optUpi input").disabled = !upiOk;
+  if (!upiOk) { $("#upiHint").textContent = "UPI isn't set up for this store yet. Please choose cash on delivery."; $("#optUpi input").checked = false; $('input[value="COD"]').checked = true; }
+  setMethod($('input[name="method"]:checked').value);
+  renderSummary();
+}
+function setMethod(m) {
+  S.method = m; const upi = m === "UPI";
+  $("#upiBox").hidden = !upi;
+  $("#confirmBtn").textContent = upi ? "I've paid, confirm my order" : "Place order";
+  if (upi) {
+    $("#qr").src = `/orders/${encodeURIComponent(S.order.id)}/qr.svg?token=${encodeURIComponent(S.token)}`;
+    $("#upiId").textContent = S.cfg.upi_id;
+    const a = $("#upiApp"); a.hidden = !(S.order.upi_link && matchMedia("(pointer: coarse)").matches); if (!a.hidden) a.href = S.order.upi_link;
+    setTimeout(() => $("#utr").focus({ preventScroll: true }), 50);
+  }
+}
+$$('input[name="method"]').forEach(r => r.addEventListener("change", () => setMethod(r.value)));
+$("#utr").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, ""); const l = e.target.closest("label.f"); l.classList.remove("bad"); $(".err", l).textContent = ""; });
+$("#backBtn").addEventListener("click", () => { prefill(S.order.customer); show("sAddress"); renderSummary(); });
+$("#confirmBtn").addEventListener("click", async () => {
+  if (S.busy) return;
+  const m = S.method, label = $("#confirmBtn").textContent; $("#payError").hidden = true;
+  if (m === "UPI" && !/^\d{12}$/.test($("#utr").value)) {
+    const l = $("#utr").closest("label.f"); l.classList.add("bad"); $(".err", l).textContent = "Enter the 12-digit reference from your UPI app."; $("#utr").focus(); return;
+  }
+  busy(true, "#confirmBtn", "Confirming…");
+  try {
+    const r = await post(`/orders/${encodeURIComponent(S.order.id)}/confirm`, { token: S.token, method: m, utr: m === "UPI" ? $("#utr").value : "" });
+    S.order = r.order; showDone(r.order);
+  } catch (err) {
+    if (err.fields && err.fields.utr) { const l = $("#utr").closest("label.f"); l.classList.add("bad"); $(".err", l).textContent = err.fields.utr; }
+    const b = $("#payError"); b.textContent = err.message; b.hidden = false;
+  } finally { busy(false, "#confirmBtn", label); }
+});
+
+/* ---------- step 3: confirmed ---------- */
+function showDone(o) {
+  show("sDone"); store.set({ id: o.id, token: S.token });
+  $("#doneId").textContent = o.id;
+  const b = $("#doneBadge"); b.textContent = o.paid ? "PAYMENT DONE" : "PAYMENT PENDING"; b.classList.toggle("paid", o.paid);
+  $("#donePay").textContent = o.payment_label;
+  const m = $("#doneMail"), em = (o.email && o.email.status) || "";
+  m.classList.toggle("warn", em !== "sent");
+  m.textContent = em === "sent" ? `A confirmation email with your slip was sent to ${o.customer.email}.`
+    : em === "failed" ? `Your order is confirmed, but we couldn't email the slip to ${o.customer.email}. Please save or print the slip below.`
+    : "Your order is confirmed. Email isn't set up on this store, so please save or print the slip below.";
+  const f = $("#slipFrame"), url = `/orders/${encodeURIComponent(o.id)}/slip?token=${encodeURIComponent(S.token)}`;
+  f.onload = () => { try { f.style.height = (f.contentDocument.documentElement.scrollHeight + 8) + "px"; } catch {} };
+  f.src = url;
+  $("#printBtn").onclick = () => window.open(url + "&print=1", "_blank", "noopener");
+  document.dispatchEvent(new CustomEvent("order-confirmed", { detail: o.id }));
+}
+$("#againBtn").addEventListener("click", () => store.clear());
+
+/* ---------- start ---------- */
+const sameAsCart = o => o.items.length === S.cart.items.length &&
+  o.items.every(i => { const c = S.cart.items.find(x => x.id === i.id); return c && c.quantity === i.quantity; });
+
+async function init() {
+  $("#states").append(...STATES.map(s => el("option", { value: s })));
+  try { [S.cfg, S.cart] = await Promise.all([api("/checkout/config"), api("/cart/items")]); }
+  catch (e) { show("sEmpty"); toast("Couldn't reach the shop: " + e.message); return; }
+  const saved = store.get(), cartEmpty = !S.cart.items.length;
+  if (saved) {
+    try {
+      const o = (await api(`/orders/${encodeURIComponent(saved.id)}?token=${encodeURIComponent(saved.token)}`)).order;
+      S.token = saved.token;
+      if (o.status === "CONFIRMED") { if (cartEmpty) { S.order = o; return showDone(o); } }
+      else if (!cartEmpty) {
+        S.order = o; prefill(o.customer);
+        if (sameAsCart(o)) return goPay();
+        return show("sAddress"), renderSummary();   // cart changed since the address step: re-save with the new items
+      }
+    } catch {}
+    S.token = ""; S.order = null; store.clear();
+  }
+  if (cartEmpty) return show("sEmpty");
+  show("sAddress"); renderSummary();
+}
+init();
+</script>
+</body>
+</html>
