@@ -19,24 +19,33 @@ The assistant answers **only from your product catalogue**. If nothing matches, 
 - **Cost tracking.** `usage_report.py` shows how many API calls were made and what they cost.
 - **Load test.** A Locust test for 5 users that measures TTFT.
 
+## Screenshots
+
+| Home | Search results |
+|---|---|
+| ![Home screen: category sidebar, example questions and the chat box](screenshots/home.png) | ![Search results for "Show me Laptops" with product cards, prices, stock and Add to cart](screenshots/result-1.png) |
+| **Payment** | **Order confirmed** |
+| ![Payment step: cash on delivery or UPI QR, with the order summary](screenshots/result-2.png) | ![Order confirmed screen with order number, payment status and printable slip](screenshots/result-3.png) |
+
+<!-- DEMO VIDEO: put your link on the line below, then delete the two comment lines around this section.
+## Demo video
+
+[Watch the demo](PASTE-YOUR-VIDEO-LINK-HERE)
+-->
+
 ## How it works
 
-```
- browser (web/index.html)  --- text / voice ---> FastAPI (main.py, port 8000)
-                                                    |
-                    voice -> /transcribe -> Groq Whisper -> text
-                                                    |
-                                  agent.py (Groq language model, tool calling)
-                                                    |  picks a tool
-                                                    v
-                           MCP server (mcp_server.py, port 8001)
-          search_products  get_product_details  compare_products
-          add_to_cart  view_cart  remove_from_cart
-                    |
-          rag.py: embed the query (MiniLM) -> ChromaDB -> price / category / brand / rating / stock filters
-                    |
-          products come back as text -> the model answers using ONLY those
-```
+![How ShopSmart works: customer, web app, shopping assistant, shop tools, product search, checkout](docs/architecture-simple.png)
+
+<details>
+<summary>Detailed architecture (every file and service; click the image to open it full size)</summary>
+
+[![ShopSmart detailed architecture](docs/architecture-detailed.png)](docs/architecture-detailed.png)
+
+Solid arrows are the main request path. The dashed arrow from `/ask`, `/search` and `/cart*` straight to the MCP server is
+the button path (cart and search clicks skip the language model). Dotted arrows record API usage.
+
+</details>
 
 The model turns the customer's words into filters ("under 3000" becomes `max_price=3000`). The MCP tool does the
 retrieval. The model then writes a short answer from the real results. If every search comes back empty,
